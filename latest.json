@@ -3,48 +3,26 @@
   "app": "BailuDirector",
   "channel": "stable",
   "version": "1.0.0",
-  "published_at": "2026-12-26T15:22:46+08:00",
+  "published_at": "2026-12-26T18:03:07+08:00",
   "notes": [
-    "首个交付版本：内置 pi-H3-1.5 二采工作流、硬件能力评估、API 预留、模型一键下载。",
-    "新增联网更新：设置 → 软件更新，可检查新版本、下载并校验安装包。"
+    "官网已上线：https://065427.github.io/bailu-director/",
+    "新增一键安装器：自动下载 6.9GB 完整版（4 个分片，断点续传）并安装。",
+    "修复 Qt 白屏（内置渲染资源 + 软件合成）、内联 WebM 预览、提示词工坊，以及提示词输入框可拉伸/展开编辑。",
+    "7 个模型约 42GB 不随包分发，请在应用内「模型」页一键下载。"
   ],
   "page": "index.html",
   "files": [
     {
-      "name": "白鹭导演台_安装程序_v1.0.0.exe",
-      "url": "releases/白鹭导演台_安装程序_v1.0.0.exe",
-      "size": 8871240,
-      "sha256": "21afa6ee0a05ad155f83fd4f35dfd3f205e4d710b5d37f0d4f552b51cf4654f7"
-    },
-    {
-      "name": "白鹭导演台_安装程序_v1.0.0-1.bin",
-      "url": "releases/白鹭导演台_安装程序_v1.0.0-1.bin",
-      "size": 1991128576,
-      "sha256": "019584f0608b8c73e33cb8ccb04bc7241163c7607fda104e22e7d445b6a1be99"
-    },
-    {
-      "name": "白鹭导演台_安装程序_v1.0.0-2.bin",
-      "url": "releases/白鹭导演台_安装程序_v1.0.0-2.bin",
-      "size": 2000000000,
-      "sha256": "d7b536a34e79cd3ac1afe6082a7257a7256c83f7de898c9c9320993ad6a89cdd"
-    },
-    {
-      "name": "白鹭导演台_安装程序_v1.0.0-3.bin",
-      "url": "releases/白鹭导演台_安装程序_v1.0.0-3.bin",
-      "size": 2000000000,
-      "sha256": "93b7cbd0b51b899f31dd06e24a5df0d0ca77611ee19b4ec5656ebdac154bcb43"
-    },
-    {
-      "name": "白鹭导演台_安装程序_v1.0.0-4.bin",
-      "url": "releases/白鹭导演台_安装程序_v1.0.0-4.bin",
-      "size": 1314643076,
-      "sha256": "f299f2568c6432bffe65962211b32713ac44b1f076bb223838ce155107c3eb3a"
+      "name": "BailuDirector_v1.0.0_Setup.exe",
+      "url": "https://065427.github.io/bailu-director/downloads/BailuDirector_v1.0.0_Setup.exe",
+      "size": 80896,
+      "sha256": "5a24baecfa11f536909aba3d07db3491861a17a4fd3151a55b62e609c3842482"
     }
   ],
   "bundle": {
-    "name": "白鹭导演台_v1.0.0_Windows完整版.zip",
-    "url": "releases/白鹭导演台_v1.0.0_Windows完整版.zip",
-    "size": 7432481246,
-    "sha256": "be46bb7b132342fcffdc79a601725e43eeda25b74080e5a6ba02344d9b13cd23"
+    "name": "白鹭导演台_v1.0.0_一键安装器.exe",
+    "url": "downloads/BailuDirector_v1.0.0_Setup.exe",
+    "size": 80896,
+    "sha256": "5a24baecfa11f536909aba3d07db3491861a17a4fd3151a55b62e609c3842482"
   }
 }
