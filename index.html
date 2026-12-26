@@ -267,6 +267,26 @@
     .btn-sub { font-family: var(--mono); font-size: 9.5px; letter-spacing: .04em; opacity: .68; font-weight: 400; }
     .btn svg { flex-shrink: 0; }
     .btn-arrow { margin-left: 2px; opacity: .65; }
+    .hero-stats { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; margin-top: 22px; max-width: 560px; }
+    .stat-pill {
+      display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 14px 8px 11px;
+      border: 1px solid var(--line); border-radius: 14px; background: rgba(242, 240, 232, .025);
+      color: var(--ivory); text-decoration: none; cursor: pointer;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+    }
+    a.stat-pill:hover { border-color: rgba(232, 189, 123, .42); background: rgba(232, 189, 123, .055); transform: translateY(-1px); }
+    .stat-pill:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .stat-pill__ic { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 32px; height: 32px; border-radius: 9px; background: rgba(232, 189, 123, .09); color: var(--gold-soft); }
+    .stat-pill--dl .stat-pill__ic { background: rgba(130, 219, 185, .08); color: var(--jade); }
+    .stat-pill__txt { display: flex; flex-direction: column; line-height: 1.3; }
+    .stat-pill__num { display: block; font-family: var(--serif); font-size: 21px; font-weight: 600; letter-spacing: .02em; color: var(--ivory); font-variant-numeric: tabular-nums; }
+    .stat-pill__label { font-size: 10.5px; letter-spacing: .04em; color: var(--muted); white-space: nowrap; }
+    .stat-pill__label em { font-style: normal; font-family: var(--mono); font-size: 9px; letter-spacing: .04em; color: var(--faint); margin-left: 3px; }
+    .stat-pill__go { font-size: 10px; color: var(--gold-soft); opacity: .82; margin-left: 2px; white-space: nowrap; }
+    .stat-pill--dl .stat-pill__go { color: var(--jade); }
+    .hero-stats-note { flex-basis: 100%; font-size: 10px; line-height: 1.6; color: var(--faint); margin-top: 1px; }
+    @media (max-width: 640px) { .hero-stats { gap: 8px; } .stat-pill { flex: 1 1 150px; } .stat-pill__go { display: none; } }
+
     .hero-note {
       display: flex; align-items: flex-start; gap: 9px;
       max-width: 34em; margin: 20px 0 0;
@@ -733,6 +753,20 @@
           </a>
         </div>
 
+        <div class="hero-stats" aria-label="项目收藏与下载数据">
+          <a class="stat-pill stat-pill--star" id="stat-stars" href="https://github.com/065427/bailu-director" target="_blank" rel="noopener" title="收藏量 = GitHub Star 数。点击去 GitHub 给白鹭导演台点 Star，收藏这个项目。">
+            <span class="stat-pill__ic" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.8 5.7 6.3.9-4.6 4.4 1.1 6.3L12 17.4 6.4 20.3l1.1-6.3L2.9 9.6l6.3-.9Z"/></svg></span>
+            <span class="stat-pill__txt"><strong class="stat-pill__num" id="stat-stars-num">—</strong><span class="stat-pill__label">收藏量 <em>GitHub Star</em></span></span>
+            <span class="stat-pill__go">去收藏 →</span>
+          </a>
+          <a class="stat-pill stat-pill--dl" id="stat-downloads" href="#files" title="下载量 = GitHub Release 各版本安装分片累计下载次数；每次完整安装会下载 4 个分片（含断点/重复/测试读取），因此不等于安装人数。">
+            <span class="stat-pill__ic" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4 19.5h16"/></svg></span>
+            <span class="stat-pill__txt"><strong class="stat-pill__num" id="stat-downloads-num">—</strong><span class="stat-pill__label">下载量 <em>Release 分片合计</em></span></span>
+            <span class="stat-pill__go">查看文件 →</span>
+          </a>
+          <span class="hero-stats-note" id="stat-note">数据来自 GitHub 公开计数 · 正在读取…</span>
+        </div>
+
         <p class="hero-note">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 7.9 7.5 9.5 4.4-1.6 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12.2 2.2 2.2 4.2-4.5"/></svg>
           <span>Windows 10 / 11（64 位） · 下载一个约 80KB 的一键安装器，运行后自动下载 6.9GB 完整版并安装。旧版可在应用内「设置 → 软件更新 → 检查更新」。</span>
@@ -1006,7 +1040,7 @@
           <a class="footer-link" href="demo/latest.json" title="演示 / 测试更新清单，非正式版本">演示 Feed（仅测试）</a>
         </div>
       </div>
-      <p class="footer-note">演示 Feed 仅用于验证「检查更新 → 下载 → 校验」流程，不是正式版本，也不可安装；正式版本请以本页最新清单为准。本站为纯静态页面，不设自建后端与统计；留言反馈通过 GitHub Issues 公开保存（页面会向 api.github.com 读取反馈列表）。下载文件来自同目录 <code>latest.json</code> 所指向的路径。</p>
+      <p class="footer-note">演示 Feed 仅用于验证「检查更新 → 下载 → 校验」流程，不是正式版本，也不可安装；正式版本请以本页最新清单为准。本站为纯静态页面，不设自建后端与访客统计；收藏量 / 下载量来自 GitHub 公开的 Star 与 Release 下载计数，留言反馈通过 GitHub Issues 公开保存（页面会向 api.github.com 读取这些公开数据）。下载文件来自同目录 <code>latest.json</code> 所指向的路径。</p>
       <div class="footer-base">
         <span>© <span id="year">2026</span> 白鹭导演台 · 保留所有权利</span>
         <span class="motto">静候下一镜。</span>
@@ -1465,7 +1499,65 @@
         if (event.persisted) loadAll();
       });
 
+      /* ---------- 收藏量（GitHub Star）与下载量（Release 分片累计下载） ---------- */
+      var SNAPSHOT_STATS = window.__BAILU_STATS__ || null;
+      var STATS_CACHE_KEY = 'bailu_public_stats_v1';
+      var STATS_TTL = 10 * 60 * 1000;
+      function statsFmt(n) { n = Number(n); return (isFinite(n) && n >= 0) ? Math.round(n).toLocaleString('zh-CN') : '—'; }
+      function statsSumDownloads(releases) {
+        var total = 0;
+        (Array.isArray(releases) ? releases : []).forEach(function (r) {
+          (r && Array.isArray(r.assets) ? r.assets : []).forEach(function (a) { total += Number(a && a.download_count || 0) || 0; });
+        });
+        return total;
+      }
+      function renderGithubStats(stats, note) {
+        stats = stats || {};
+        var starsEl = $('stat-stars-num'), dlEl = $('stat-downloads-num'), noteEl = $('stat-note');
+        if (starsEl) starsEl.textContent = (typeof stats.stars === 'number') ? statsFmt(stats.stars) : '—';
+        if (dlEl) dlEl.textContent = (typeof stats.downloads === 'number') ? statsFmt(stats.downloads) : '—';
+        if (noteEl) noteEl.textContent = note || '';
+      }
+      function readStatsCache() {
+        try {
+          var o = JSON.parse(localStorage.getItem(STATS_CACHE_KEY) || 'null');
+          if (o && o.ts && o.data && (Date.now() - o.ts) < STATS_TTL) return o.data;
+        } catch (e) { /* noop */ }
+        return null;
+      }
+      async function loadGithubStats() {
+        var cached = readStatsCache();
+        if (cached) renderGithubStats(cached, 'GitHub 公开计数 · 10 分钟内缓存');
+        else if (SNAPSHOT_STATS) renderGithubStats(SNAPSHOT_STATS, '发布快照 · 正在读取 GitHub 最新计数…');
+        var repoUrl = 'https://api.github.com/repos/065427/bailu-director';
+        var relUrl = repoUrl + '/releases?per_page=30';
+        var headers = { 'Accept': 'application/vnd.github+json' };
+        function fetchJson(url) {
+          return fetch(url, { headers: headers, cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).catch(function () { return null; });
+        }
+        var results = await Promise.all([fetchJson(repoUrl), fetchJson(relUrl)]);
+        var repo = results[0], rels = results[1];
+        var fallback = cached || SNAPSHOT_STATS || {};
+        if (!repo && !rels) {
+          renderGithubStats(fallback, (SNAPSHOT_STATS || cached) ? '当前显示发布快照（GitHub 暂时读不到，稍后自动重试）' : '暂时读不到 GitHub 数据，稍后自动重试');
+          return;
+        }
+        var data = {
+          stars: repo ? Number(repo.stargazers_count || 0) : (typeof fallback.stars === 'number' ? fallback.stars : null),
+          downloads: rels ? statsSumDownloads(rels) : (typeof fallback.downloads === 'number' ? fallback.downloads : null),
+          releases: rels ? rels.length : (fallback.releases || null)
+        };
+        if (repo && rels) {
+          renderGithubStats(data, 'GitHub 公开计数 · 每 10 分钟自动更新');
+          try { localStorage.setItem(STATS_CACHE_KEY, JSON.stringify({ ts: Date.now(), data: data })); } catch (e) { /* noop */ }
+        } else {
+          renderGithubStats(data, repo ? 'Release 计数暂缺 · 稍后自动重试' : 'Star 计数暂缺 · 稍后自动重试');
+          setTimeout(loadGithubStats, 60000);
+        }
+      }
+
       syncFooter();
+      loadGithubStats();
       loadAll();
     })();
   </script>
