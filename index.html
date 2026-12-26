@@ -1,0 +1,1403 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>白鹭导演台 · 官网与下载</title>
+  <meta name="description" content="白鹭导演台 Windows 安装包下载、版本更新说明与 SHA-256 文件校验。">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#07100d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230e2a22'/%3E%3Ctext x='32' y='47' text-anchor='middle' font-size='38' font-family='serif' fill='%23f2f0e8'%3E%E9%B9%AD%3C/text%3E%3Ccircle cx='50' cy='14' r='4' fill='%23e8bd7b'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #07100d;
+      --bg-soft: #0a1512;
+      --panel: #101c18;
+      --panel-2: #14231e;
+      --ivory: #f2f0e8;
+      --muted: #a7ada4;
+      --faint: #77837b;
+      --jade: #82dbb9;
+      --jade-deep: #3f8f75;
+      --amber: #e8bd7b;
+      --gold: #d9bd8a;
+      --gold-soft: #ead3a8;
+      --line: rgba(238, 241, 232, .09);
+      --line-2: rgba(238, 241, 232, .16);
+      --maxw: 1180px;
+      --serif: "STZhongsong", "Songti SC", "Noto Serif SC", "SimSun", serif;
+      --sans: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+      --mono: "Cascadia Mono", "SFMono-Regular", "Consolas", "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--ivory);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(60% 48% at 84% 8%, rgba(52, 133, 107, .26) 0%, transparent 64%),
+        radial-gradient(46% 38% at 4% 46%, rgba(232, 189, 123, .055), transparent 72%),
+        linear-gradient(180deg, #08130f 0%, #07100d 48%, #08110e 100%);
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .035;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    [hidden] { display: none !important; }
+    ::selection { background: rgba(130, 219, 185, .28); color: #fff; }
+    a { color: var(--jade); }
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--jade);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+    button { font-family: inherit; }
+    code, pre { font-family: var(--mono); }
+    .wrap { width: min(calc(100% - 56px), var(--maxw)); margin-inline: auto; }
+    .skip-link {
+      position: fixed; left: 14px; top: -60px; z-index: 99;
+      padding: 8px 16px; border-radius: 8px;
+      background: var(--gold-soft); color: #171208; text-decoration: none; font-size: 13px;
+    }
+    .skip-link:focus { top: 12px; }
+    .mono { font-family: var(--mono); }
+    .micro {
+      display: block;
+      font-size: 11px;
+      line-height: 1.6;
+      letter-spacing: .16em;
+      color: var(--faint);
+    }
+    .inline-code {
+      padding: 1px 7px;
+      border: 1px solid rgba(238, 241, 232, .1);
+      border-radius: 6px;
+      background: rgba(0, 0, 0, .22);
+      color: #d9e9df;
+      font-family: var(--mono);
+      font-size: .88em;
+      word-break: break-word;
+    }
+
+    /* ---------- header ---------- */
+    .site-header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(7, 16, 13, .74);
+      -webkit-backdrop-filter: blur(18px) saturate(1.3);
+      backdrop-filter: blur(18px) saturate(1.3);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner { height: 78px; display: flex; align-items: center; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; flex-shrink: 0; }
+    .brand-mark {
+      position: relative;
+      display: grid; place-items: center;
+      width: 40px; height: 40px;
+      border: 1px solid rgba(232, 189, 123, .34);
+      border-radius: 11px;
+      background: linear-gradient(145deg, #174136 0%, #0e2a22 55%, #0a1f19 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 8px 20px -10px rgba(0, 0, 0, .8);
+      font-family: var(--serif);
+      font-size: 23px;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--ivory);
+      flex-shrink: 0;
+    }
+    .brand-mark i {
+      position: absolute; top: 7px; right: 7px;
+      width: 4px; height: 4px; border-radius: 50%;
+      background: var(--amber);
+    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.25; }
+    .brand-name { font-family: var(--serif); font-size: 19px; font-weight: 600; letter-spacing: .1em; }
+    .brand-en { font-family: var(--mono); font-size: 8.5px; letter-spacing: .26em; color: var(--gold); margin-top: 4px; }
+    .site-nav { margin-left: auto; display: flex; align-items: center; gap: 30px; }
+    .site-nav a {
+      position: relative;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      letter-spacing: .06em;
+      transition: color .18s ease;
+      padding: 6px 0;
+    }
+    .site-nav a::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+      height: 1px; background: linear-gradient(90deg, var(--jade), transparent);
+      transform: scaleX(0); transform-origin: left; transition: transform .22s ease;
+    }
+    .site-nav a:hover { color: var(--ivory); }
+    .site-nav a:hover::after { transform: scaleX(1); }
+    .header-tag {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 12px; border: 1px solid var(--line-2); border-radius: 999px;
+      font-family: var(--mono); font-size: 9.5px; letter-spacing: .18em; color: var(--muted);
+      white-space: nowrap;
+    }
+    .header-tag .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--jade); box-shadow: 0 0 8px rgba(130, 219, 185, .8); }
+
+    /* ---------- hero ---------- */
+    main { display: block; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+      align-items: center;
+      gap: 48px;
+      padding-top: clamp(54px, 7vw, 92px);
+      padding-bottom: clamp(34px, 4vw, 52px);
+    }
+    .hero-copy { animation: rise .7s cubic-bezier(.2, .7, .2, 1) both; }
+    .eyebrow {
+      display: inline-flex; align-items: center; flex-wrap: wrap; gap: 10px;
+      margin: 0 0 22px;
+      font-family: var(--mono); font-size: 10.5px; line-height: 1.8;
+      letter-spacing: .25em; text-transform: uppercase; color: var(--gold);
+    }
+    .eyebrow .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--jade);
+      box-shadow: 0 0 0 4px rgba(130, 219, 185, .1), 0 0 16px rgba(130, 219, 185, .8);
+      animation: breathe 3.8s ease-in-out infinite;
+    }
+    .eyebrow .slash { color: rgba(238, 241, 232, .22); }
+    h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(46px, 6.4vw, 84px);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: .07em;
+      text-wrap: balance;
+    }
+    h1 .h1-period { color: var(--amber); margin-left: -.06em; }
+    .hero-tagline {
+      margin: 18px 0 0;
+      font-family: var(--serif);
+      font-size: clamp(19px, 2.2vw, 27px);
+      font-weight: 500;
+      letter-spacing: .17em;
+      color: var(--gold-soft);
+    }
+    .hero-lede {
+      max-width: 34em;
+      margin: 22px 0 0;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 2;
+    }
+    .hero-release {
+      display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 30px;
+      margin-top: 32px; padding-top: 24px;
+      border-top: 1px solid var(--line);
+      max-width: 560px;
+    }
+    #hero-version {
+      display: block;
+      margin-top: 2px;
+      font-family: var(--serif);
+      font-size: clamp(38px, 4.8vw, 52px);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: .02em;
+      color: var(--ivory);
+      font-variant-numeric: tabular-nums;
+    }
+    .release-version-line { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 2px 10px; border-radius: 999px;
+      font-size: 10.5px; line-height: 1.8; letter-spacing: .12em; white-space: nowrap;
+    }
+    .badge-jade { color: var(--jade); border: 1px solid rgba(130, 219, 185, .26); background: rgba(130, 219, 185, .07); }
+    .badge-jade::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--jade); }
+    .release-side {
+      display: flex; flex-direction: column; gap: 8px;
+      padding: 2px 0 5px 26px;
+      border-left: 1px solid var(--line);
+      font-size: 13px; line-height: 1.7;
+    }
+    .fact { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; color: #cdd2c7; }
+    .fact .micro { flex: 0 0 64px; letter-spacing: .1em; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+      min-height: 48px; padding: 13px 26px;
+      border: 1px solid transparent; border-radius: 999px;
+      font-size: 14.5px; font-weight: 600; line-height: 1.5; letter-spacing: .02em;
+      text-decoration: none; cursor: pointer;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease, opacity .18s ease;
+    }
+    .btn-gold {
+      color: #171208;
+      background: linear-gradient(135deg, #f3dbad 0%, #e0bf87 52%, #d0a96b 100%);
+      box-shadow: 0 16px 38px -14px rgba(226, 184, 115, .5), inset 0 1px 0 rgba(255, 255, 255, .38);
+    }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 20px 44px -14px rgba(226, 184, 115, .62), inset 0 1px 0 rgba(255, 255, 255, .42); }
+    .btn-gold[aria-disabled="true"] { opacity: .42; cursor: not-allowed; transform: none; box-shadow: none; filter: saturate(.6); }
+    .btn-ghost {
+      color: var(--ivory); border-color: var(--line-2);
+      background: rgba(242, 240, 232, .025);
+    }
+    .btn-ghost:hover { border-color: rgba(238, 241, 232, .3); background: rgba(242, 240, 232, .055); transform: translateY(-1px); }
+    .btn-stack { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.35; gap: 2px; text-align: left; }
+    .btn-label { font-size: 15px; font-weight: 700; letter-spacing: .04em; }
+    .btn-sub { font-family: var(--mono); font-size: 9.5px; letter-spacing: .04em; opacity: .68; font-weight: 400; }
+    .btn svg { flex-shrink: 0; }
+    .btn-arrow { margin-left: 2px; opacity: .65; }
+    .hero-note {
+      display: flex; align-items: flex-start; gap: 9px;
+      max-width: 34em; margin: 20px 0 0;
+      color: var(--faint); font-size: 12px; line-height: 1.9;
+    }
+    .hero-note svg { flex-shrink: 0; margin-top: 4px; color: var(--gold); opacity: .8; }
+    .hero-note code { color: var(--gold-soft); font-size: .95em; }
+
+    .hero-art {
+      position: relative; isolation: isolate;
+      width: min(100%, 450px); aspect-ratio: 1;
+      margin-inline: auto;
+      display: grid; place-items: center;
+      animation: fadeIn 1s .12s ease both;
+    }
+    .hero-art .halo {
+      position: absolute; inset: 2%; z-index: -1; border-radius: 50%;
+      background: radial-gradient(circle at 50% 46%, rgba(65, 151, 121, .38), rgba(24, 62, 50, .2) 43%, transparent 70%);
+      filter: blur(18px);
+    }
+    .hero-art .ring { position: absolute; border-radius: 50%; pointer-events: none; }
+    .hero-art .ring-1 { inset: 0; border: 1px solid rgba(232, 189, 123, .24); }
+    .hero-art .ring-1::before {
+      content: ""; position: absolute; top: -3px; left: 50%; width: 5px; height: 5px; margin-left: -2px;
+      border-radius: 50%; background: var(--amber); box-shadow: 0 0 14px 3px rgba(232, 189, 123, .65);
+    }
+    .hero-art .ring-2 {
+      inset: 6.6%; border: 1px dashed rgba(130, 219, 185, .24);
+      animation: spin 150s linear infinite;
+    }
+    .hero-art .ring-3 { inset: 15.5%; border: 1px solid rgba(238, 241, 232, .07); }
+    .hero-art .seal { position: relative; z-index: 2; width: 58%; filter: drop-shadow(0 30px 55px rgba(0, 0, 0, .55)); }
+    .hero-art .seal svg { display: block; width: 100%; height: auto; }
+    .art-caption {
+      position: absolute; bottom: -4px; left: 50%; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 13px; white-space: nowrap;
+      font-family: var(--serif); font-size: 12px; letter-spacing: .32em; color: rgba(242, 240, 232, .48);
+    }
+    .art-caption::before, .art-caption::after { content: ""; width: 28px; height: 1px; background: linear-gradient(90deg, transparent, rgba(232, 189, 123, .5)); }
+    .art-caption::after { transform: rotate(180deg); }
+    .art-spark { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: var(--gold); opacity: .65; box-shadow: 0 0 10px rgba(232, 189, 123, .7); }
+    .art-spark.s1 { top: 15%; left: 8%; }
+    .art-spark.s2 { top: 30%; right: 2%; opacity: .38; width: 3px; height: 3px; }
+    .art-spark.s3 { bottom: 17%; left: 12%; opacity: .3; width: 3px; height: 3px; }
+
+    /* ---------- notice / banners ---------- */
+    .notice {
+      display: flex; align-items: flex-start; gap: 13px;
+      padding: 14px 20px;
+      border: 1px solid rgba(232, 189, 123, .2);
+      border-radius: 14px;
+      background: linear-gradient(90deg, rgba(232, 189, 123, .075), rgba(232, 189, 123, .018));
+      color: #d9d5c6; font-size: 13px; line-height: 1.9;
+    }
+    .notice svg { flex-shrink: 0; margin-top: 5px; color: var(--gold); }
+    .notice p { margin: 0; }
+    .notice strong { color: var(--gold-soft); font-weight: 600; margin-right: 8px; letter-spacing: .05em; }
+    .notice code { color: var(--gold-soft); font-size: .95em; }
+    .source-banner {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px;
+      margin-top: 12px; padding: 12px 18px;
+      border: 1px solid rgba(232, 189, 123, .3); border-radius: 12px;
+      background: rgba(48, 36, 16, .45);
+      color: #eedfc5; font-size: 12.5px; line-height: 1.8;
+    }
+    .source-banner svg { flex-shrink: 0; color: var(--amber); }
+    .source-banner span { flex: 1 1 280px; }
+    .retry-link {
+      border: 1px solid rgba(232, 189, 123, .35); border-radius: 999px;
+      background: transparent; color: var(--gold-soft);
+      padding: 3px 14px; font-size: 12px; cursor: pointer;
+    }
+    .retry-link:hover { background: rgba(232, 189, 123, .12); }
+    .retry-link:disabled { opacity: .5; cursor: wait; }
+    .loading-state {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      padding: 58px 0 46px;
+      color: var(--muted); font-size: 13px; letter-spacing: .08em;
+    }
+    .spinner {
+      width: 15px; height: 15px; border-radius: 50%;
+      border: 1.5px solid rgba(130, 219, 185, .22); border-top-color: var(--jade);
+      animation: spin 1s linear infinite;
+    }
+
+    /* ---------- sections ---------- */
+    .section { padding-top: clamp(54px, 6.5vw, 82px); scroll-margin-top: 96px; }
+    .section-head {
+      border-top: 1px solid var(--line);
+      padding-top: 26px;
+      margin-bottom: 30px;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+    }
+    .section-no { display: block; margin-bottom: 12px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .24em; color: var(--gold); }
+    .section-title { margin: 0; font-family: var(--serif); font-size: clamp(28px, 3.3vw, 38px); font-weight: 600; line-height: 1.3; letter-spacing: .08em; }
+    .section-lead { margin: 12px 0 0; max-width: 60ch; color: var(--muted); font-size: 13.5px; line-height: 1.95; }
+    .section-side {
+      flex-shrink: 0;
+      padding: 5px 14px; border: 1px solid var(--line); border-radius: 999px;
+      font-family: var(--mono); font-size: 10.5px; letter-spacing: .04em; color: var(--muted); white-space: nowrap;
+    }
+
+    /* ---------- release notes ---------- */
+    .release-card {
+      position: relative; overflow: hidden;
+      display: grid; grid-template-columns: 224px minmax(0, 1fr); gap: 40px;
+      padding: clamp(28px, 4vw, 40px) clamp(24px, 3.6vw, 42px);
+      border: 1px solid var(--line); border-radius: 22px;
+      background: linear-gradient(150deg, rgba(21, 37, 31, .84), rgba(10, 19, 16, .82));
+    }
+    .release-card::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(640px 250px at 0% 0%, rgba(130, 219, 185, .08), transparent 72%);
+    }
+    .release-aside { position: relative; padding-right: 32px; border-right: 1px solid var(--line); }
+    .release-aside .big {
+      margin-top: 2px;
+      font-family: var(--serif); font-size: clamp(38px, 4.2vw, 48px); font-weight: 600; line-height: 1.15;
+      letter-spacing: .02em; font-variant-numeric: tabular-nums;
+    }
+    .release-aside .date { margin-top: 8px; color: var(--muted); font-size: 12.5px; line-height: 1.8; }
+    .release-aside .badge { margin-top: 16px; }
+    .release-aside .channel-line { margin-top: 18px; color: var(--faint); font-family: var(--mono); font-size: 9.5px; letter-spacing: .14em; }
+    .release-body { position: relative; }
+    .release-body .notes-label { display: block; margin-bottom: 16px; font-size: 11px; letter-spacing: .16em; color: var(--faint); }
+    ul.notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 15px; }
+    ul.notes li {
+      position: relative; padding-left: 25px;
+      color: #e0e2d9; font-size: 15px; line-height: 1.9;
+      white-space: pre-line;
+    }
+    ul.notes li::before {
+      content: ""; position: absolute; left: 3px; top: .72em;
+      width: 7px; height: 7px; border: 1px solid var(--amber);
+      background: rgba(232, 189, 123, .16); transform: rotate(45deg);
+    }
+    .muted-note { margin: 0; color: var(--muted); font-size: 13.5px; }
+
+    /* ---------- files ---------- */
+    .inline-warning {
+      margin-bottom: 14px; padding: 12px 16px;
+      border: 1px solid rgba(232, 189, 123, .28); border-radius: 12px;
+      background: rgba(48, 36, 16, .45); color: #eedfc5;
+      font-size: 12.5px; line-height: 1.9;
+    }
+    .files-list { display: grid; gap: 12px; }
+    .file-card {
+      position: relative;
+      display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; align-items: center; gap: 18px;
+      padding: 24px 28px;
+      border: 1px solid var(--line); border-radius: 18px;
+      background: rgba(14, 26, 22, .72);
+      transition: border-color .2s ease, background .2s ease, transform .2s ease;
+    }
+    .file-card:hover { border-color: rgba(130, 219, 185, .24); background: rgba(16, 30, 25, .86); }
+    .file-card.is-primary {
+      border-color: rgba(232, 189, 123, .3);
+      background: linear-gradient(135deg, rgba(33, 39, 30, .86), rgba(13, 25, 20, .86));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04);
+    }
+    .file-card.is-primary:hover { border-color: rgba(232, 189, 123, .46); }
+    .file-num { font-family: var(--serif); font-size: 23px; line-height: 1; color: rgba(232, 189, 123, .62); font-variant-numeric: tabular-nums; }
+    .file-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+    .file-name { margin: 0; font-size: 15.5px; font-weight: 600; line-height: 1.55; letter-spacing: .01em; overflow-wrap: anywhere; }
+    .tag {
+      display: inline-flex; align-items: center;
+      padding: 1px 9px; border-radius: 999px;
+      font-size: 10.5px; line-height: 1.8; letter-spacing: .08em; white-space: nowrap;
+    }
+    .tag-gold { color: var(--gold-soft); border: 1px solid rgba(232, 189, 123, .34); background: rgba(232, 189, 123, .12); }
+    .tag-ghost { color: var(--muted); border: 1px solid var(--line-2); }
+    .file-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 9px; margin: 4px 0 0; font-family: var(--mono); font-size: 11px; line-height: 1.8; color: var(--muted); letter-spacing: .01em; }
+    .dot-sep { color: var(--faint); }
+    .hash-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 10px; margin-top: 10px; }
+    .hash-label { flex-shrink: 0; padding-top: 2px; font-family: var(--mono); font-size: 9px; letter-spacing: .15em; color: var(--faint); }
+    .hash {
+      padding: 2px 8px; border: 1px solid rgba(238, 241, 232, .05); border-radius: 6px;
+      background: rgba(0, 0, 0, .22);
+      color: #b9c3b9; font-family: var(--mono); font-size: 10.5px; line-height: 1.9;
+      word-break: break-all; letter-spacing: .01em;
+    }
+    .hash-missing { color: var(--amber); font-size: 12px; }
+    .copy-btn {
+      padding: 2px 11px; border: 1px solid rgba(232, 189, 123, .25); border-radius: 999px;
+      background: transparent; color: var(--gold-soft);
+      font-family: var(--sans); font-size: 11px; line-height: 1.75; cursor: pointer;
+      transition: background .18s ease, border-color .18s ease, color .18s ease;
+      white-space: nowrap;
+    }
+    .copy-btn:hover { background: rgba(232, 189, 123, .1); border-color: rgba(232, 189, 123, .45); }
+    .copy-btn.copied { color: var(--jade); border-color: rgba(130, 219, 185, .4); background: rgba(130, 219, 185, .08); }
+    .file-action { display: flex; align-items: center; }
+    .dl-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 17px; border: 1px solid rgba(130, 219, 185, .28); border-radius: 999px;
+      background: rgba(130, 219, 185, .06); color: var(--jade);
+      font-size: 12.5px; font-weight: 600; line-height: 1.6; letter-spacing: .04em;
+      text-decoration: none; white-space: nowrap;
+      transition: background .18s ease, border-color .18s ease, transform .18s ease;
+    }
+    .dl-btn:hover { background: rgba(130, 219, 185, .14); border-color: rgba(130, 219, 185, .5); transform: translateY(-1px); }
+    .file-card.is-primary .dl-btn {
+      border-color: transparent; color: #171208;
+      background: linear-gradient(135deg, #ecd3a3, #d5b077);
+    }
+    .file-card.is-primary .dl-btn:hover { background: linear-gradient(135deg, #f7dfb2, #dfba80); }
+
+    /* ---------- install ---------- */
+    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .step {
+      position: relative; overflow: hidden;
+      padding: 28px 27px 26px;
+      border: 1px solid var(--line); border-radius: 18px;
+      background: linear-gradient(160deg, rgba(17, 31, 26, .68), rgba(10, 19, 16, .6));
+      transition: border-color .2s ease, transform .2s ease;
+    }
+    .step:hover { border-color: rgba(130, 219, 185, .22); transform: translateY(-2px); }
+    .step-no { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 10px; letter-spacing: .22em; color: var(--gold); }
+    .step-no::after { content: ""; width: 26px; height: 1px; background: linear-gradient(90deg, rgba(232, 189, 123, .5), transparent); }
+    .step-title { margin: 15px 0 10px; font-family: var(--serif); font-size: 21px; font-weight: 600; letter-spacing: .05em; line-height: 1.4; }
+    .step p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.95; }
+    .step p code { color: var(--gold-soft); font-size: .92em; }
+    .update-callout {
+      display: flex; gap: 16px; align-items: flex-start;
+      margin-top: 16px; padding: 22px 26px;
+      border: 1px solid var(--line); border-radius: 16px;
+      background: rgba(13, 24, 20, .55);
+    }
+    .update-callout svg { flex-shrink: 0; margin-top: 4px; color: var(--jade); }
+    .update-callout h3 { margin: 0 0 6px; font-family: var(--serif); font-size: 17px; font-weight: 600; letter-spacing: .05em; }
+    .update-callout p { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.95; }
+    .update-callout p + p { margin-top: 5px; }
+    .update-callout code { color: var(--gold-soft); font-size: .93em; }
+    .update-callout a { color: var(--jade); text-decoration-color: rgba(130, 219, 185, .35); text-underline-offset: 3px; }
+
+    /* ---------- verify ---------- */
+    .verify-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 28px; align-items: start; }
+    .verify-copy { color: var(--muted); font-size: 13.5px; line-height: 1.95; }
+    .verify-copy p { margin: 0 0 12px; }
+    .verify-copy strong { color: var(--ivory); font-weight: 600; }
+    .verify-copy code { color: var(--gold-soft); font-size: .93em; }
+    .verify-panel { min-width: 0; padding: 22px 24px 20px; border: 1px solid var(--line); border-radius: 18px; background: rgba(10, 20, 16, .82); }
+    .code-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .code-lang { font-family: var(--mono); font-size: 9.5px; letter-spacing: .2em; color: var(--faint); }
+    .codeblock {
+      margin: 14px 0 0; padding: 15px 17px;
+      border: 1px solid var(--line); border-radius: 11px;
+      background: #06100d; color: #cfe5d9;
+      font-family: var(--mono); font-size: 12px; line-height: 1.9;
+      overflow-x: auto; white-space: pre; tab-size: 2;
+    }
+    .code-hint { margin: 10px 0 0; color: var(--faint); font-size: 11.5px; line-height: 1.9; word-break: break-word; }
+    .code-hint code { color: var(--muted); }
+    .verify-note { margin: 12px 0 0; padding-top: 12px; border-top: 1px dashed var(--line); color: var(--faint); font-size: 11.5px; line-height: 1.9; }
+
+    /* ---------- history ---------- */
+    .history-list { display: grid; gap: 10px; }
+    .history-item { border: 1px solid var(--line); border-radius: 14px; background: rgba(13, 24, 20, .55); overflow: hidden; }
+    .history-item summary {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px;
+      padding: 16px 22px; cursor: pointer; list-style: none;
+      transition: background .18s ease;
+    }
+    .history-item summary::-webkit-details-marker { display: none; }
+    .history-item summary:hover { background: rgba(238, 241, 232, .025); }
+    .history-ver { font-family: var(--serif); font-size: 19px; letter-spacing: .04em; color: var(--ivory); }
+    .history-date { color: var(--muted); font-size: 12px; }
+    .history-count { color: var(--faint); font-family: var(--mono); font-size: 10px; letter-spacing: .06em; }
+    .history-toggle { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; color: var(--gold-soft); font-size: 11.5px; }
+    .history-toggle::after { content: "+"; font-family: var(--mono); font-size: 14px; line-height: 1; }
+    .history-item[open] .history-toggle::after { content: "−"; }
+    .history-body { padding: 4px 22px 22px; border-top: 1px solid var(--line); }
+    .history-body ul.notes { padding-top: 16px; gap: 8px; }
+    .history-body ul.notes li { font-size: 13px; }
+    .history-files { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; }
+    .history-file {
+      display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px;
+      padding: 7px 12px; border: 1px solid var(--line); border-radius: 9px;
+      color: var(--muted); text-decoration: none; font-size: 12px; line-height: 1.8;
+      overflow-wrap: anywhere;
+    }
+    .history-file:hover { border-color: rgba(130, 219, 185, .28); color: var(--ivory); }
+    .history-file span { font-family: var(--mono); font-size: 10px; color: var(--faint); }
+
+    /* ---------- empty state ---------- */
+    .empty-panel {
+      position: relative; overflow: hidden;
+      padding: clamp(36px, 6vw, 64px) clamp(22px, 4vw, 48px);
+      border: 1px solid var(--line); border-radius: 24px;
+      background: linear-gradient(150deg, rgba(20, 35, 30, .74), rgba(9, 18, 15, .82));
+      text-align: center;
+    }
+    .empty-panel::before {
+      content: "鹭"; position: absolute; right: 4%; top: 50%; transform: translateY(-50%);
+      font-family: var(--serif); font-size: clamp(180px, 26vw, 320px); line-height: 1;
+      color: rgba(242, 240, 232, .028); pointer-events: none; user-select: none;
+    }
+    .empty-mark {
+      display: grid; place-items: center;
+      width: 68px; height: 68px; margin: 0 auto 20px;
+      border: 1px solid rgba(232, 189, 123, .3); border-radius: 18px;
+      background: linear-gradient(145deg, #174136, #0b211b);
+      font-family: var(--serif); font-size: 36px; line-height: 1; color: var(--ivory);
+      box-shadow: 0 18px 36px -18px rgba(0, 0, 0, .8);
+    }
+    .empty-title { margin: 0; font-family: var(--serif); font-size: clamp(27px, 3.4vw, 36px); font-weight: 600; letter-spacing: .08em; }
+    .empty-text { max-width: 52ch; margin: 14px auto 0; color: var(--muted); font-size: 13.5px; line-height: 1.95; }
+    .empty-detail { margin: 10px 0 0; color: var(--faint); font-family: var(--mono); font-size: 10.5px; line-height: 1.8; word-break: break-word; }
+    .empty-code { display: inline-block; max-width: 100%; text-align: left; margin-top: 20px; }
+    .empty-small { margin: 10px 0 0; color: var(--faint); font-size: 11.5px; }
+    .empty-actions { margin-top: 24px; display: flex; justify-content: center; }
+    .empty-actions .btn { min-height: 42px; padding: 9px 22px; font-size: 13px; }
+
+    /* ---------- footer ---------- */
+    .site-footer { margin-top: clamp(64px, 8vw, 104px); border-top: 1px solid var(--line); background: rgba(5, 12, 10, .5); }
+    .footer-inner { padding: 42px 0 30px; }
+    .footer-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px; }
+    .footer-brand { display: flex; align-items: center; gap: 12px; }
+    .footer-brand .brand-mark { width: 34px; height: 34px; border-radius: 9px; font-size: 19px; }
+    .footer-brand .brand-mark i { top: 6px; right: 6px; width: 3px; height: 3px; }
+    .footer-name { font-family: var(--serif); font-size: 16px; letter-spacing: .1em; line-height: 1.4; }
+    .footer-sub { margin-top: 3px; font-family: var(--mono); font-size: 8px; letter-spacing: .2em; color: var(--faint); }
+    .footer-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; color: var(--faint); font-size: 11.5px; }
+    .footer-meta .sep { opacity: .35; }
+    .link-btn { padding: 0; border: 0; background: transparent; color: var(--muted); font-size: 11.5px; cursor: pointer; text-decoration: underline; text-decoration-color: rgba(167, 173, 164, .3); text-underline-offset: 3px; }
+    .link-btn:hover { color: var(--jade); }
+    .link-btn:disabled { opacity: .5; cursor: wait; }
+    .footer-link { color: var(--muted); text-decoration-color: rgba(167, 173, 164, .3); text-underline-offset: 3px; }
+    .footer-link:hover { color: var(--gold-soft); }
+    .footer-note { max-width: 76ch; margin: 18px 0 0; padding-top: 16px; border-top: 1px dashed var(--line); color: var(--faint); font-size: 11px; line-height: 1.95; }
+    .footer-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; margin-top: 20px; color: var(--faint); font-size: 10.5px; letter-spacing: .04em; }
+    .footer-base .motto { font-family: var(--serif); letter-spacing: .22em; color: rgba(232, 189, 123, .55); }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 30px; z-index: 100;
+      transform: translate(-50%, 14px); opacity: 0; pointer-events: none;
+      max-width: calc(100% - 40px);
+      padding: 10px 20px; border: 1px solid var(--line-2); border-radius: 999px;
+      background: rgba(21, 36, 30, .96); color: var(--ivory);
+      font-size: 12.5px; line-height: 1.7; box-shadow: 0 18px 44px -16px rgba(0, 0, 0, .9);
+      transition: opacity .2s ease, transform .2s ease;
+      -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .noscript {
+      margin: 16px auto; padding: 12px 18px; width: min(calc(100% - 40px), var(--maxw));
+      border: 1px solid rgba(232, 189, 123, .3); border-radius: 12px;
+      background: rgba(48, 36, 16, .5); color: #eedfc5; font-size: 13px;
+    }
+    .noscript a { color: var(--gold-soft); }
+
+    @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes breathe { 0%, 100% { opacity: .65; transform: scale(.9); } 50% { opacity: 1; transform: scale(1.06); } }
+
+    @media (max-width: 1020px) {
+      .hero { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 26px; }
+      .hero-art { width: min(100%, 380px); }
+      .site-nav { gap: 20px; }
+      .header-tag { display: none; }
+    }
+    @media (max-width: 860px) {
+      .site-nav { display: none; }
+      .hero { grid-template-columns: minmax(0, 1fr); padding-top: 46px; gap: 30px; }
+      .hero-copy { order: 1; }
+      .hero-art { order: 2; width: min(78vw, 340px); margin-top: 10px; margin-bottom: 18px; }
+      .hero-release { max-width: none; }
+      .release-card { grid-template-columns: 1fr; gap: 22px; }
+      .release-aside { padding-right: 0; padding-bottom: 20px; border-right: 0; border-bottom: 1px solid var(--line); }
+      .steps { grid-template-columns: 1fr; }
+      .verify-grid { grid-template-columns: 1fr; }
+      .section-head { flex-wrap: wrap; align-items: flex-start; }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: calc(100% - 36px); }
+      .header-inner { height: 66px; }
+      .brand-name { font-size: 17px; }
+      h1 { font-size: clamp(40px, 12vw, 56px); letter-spacing: .05em; }
+      .hero-lede { font-size: 13.5px; }
+      .hero-release { gap: 14px 20px; }
+      .release-side { padding-left: 20px; }
+      .fact { font-size: 12px; }
+      .hero-actions { align-items: stretch; }
+      .hero-actions .btn { flex: 1 1 auto; }
+      .hero-actions .btn-ghost { flex: 0 1 auto; }
+      .file-card { grid-template-columns: 30px minmax(0, 1fr); gap: 12px; padding: 20px 18px; align-items: start; }
+      .file-action { grid-column: 1 / -1; padding-left: 42px; }
+      .dl-btn { flex: 1; justify-content: center; padding: 10px 17px; }
+      .hash-row { gap: 4px 9px; }
+      .hash { font-size: 10px; }
+      .update-callout { padding: 18px; }
+      .notice { padding: 12px 15px; font-size: 12.5px; }
+      .section-side { display: none; }
+      .footer-inner { padding-top: 32px; }
+      .empty-panel::before { display: none; }
+      .btn-label { font-size: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <noscript>
+    <div class="noscript">本页的版本信息由 JavaScript 读取同目录 <code>latest.json</code> 后展示。请启用 JavaScript 后刷新；您也可以直接查看 <a href="latest.json">latest.json</a>。</div>
+  </noscript>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="白鹭导演台 · 官网首页">
+        <span class="brand-mark" aria-hidden="true">鹭<i></i></span>
+        <span class="brand-text">
+          <span class="brand-name">白鹭导演台</span>
+          <span class="brand-en">BAILU DIRECTOR · RELEASE DESK</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="页面导航">
+        <a href="#notes">更新说明</a>
+        <a href="#files">下载文件</a>
+        <a href="#install">安装指引</a>
+        <a href="#verify">校验文件</a>
+      </nav>
+      <span class="header-tag"><span class="dot" aria-hidden="true"></span>WINDOWS · 64 BIT</span>
+    </div>
+  </header>
+
+  <main id="main" aria-busy="false">
+    <section class="wrap hero" id="top" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>BAILU DIRECTOR <span class="slash" aria-hidden="true">/</span> 官方网站</p>
+        <h1 id="page-title">白鹭导演台<span class="h1-period">。</span></h1>
+        <p class="hero-tagline">新一版，已候于此。</p>
+        <p class="hero-lede">从取景、生成到成片，白鹭导演台把一套专业工作流收进安静的工作台。这里提供 Windows 正式安装包、版本说明与文件校验。</p>
+
+        <div class="hero-release" aria-live="polite">
+          <div class="release-block">
+            <span class="micro">当前最新版本</span>
+            <div class="release-version-line">
+              <span id="hero-version">—</span>
+              <span class="badge badge-jade" id="hero-channel" hidden>稳定版</span>
+            </div>
+          </div>
+          <div class="release-side">
+            <div class="fact"><span class="micro">发布日期</span><span id="hero-date">—</span></div>
+            <div class="fact"><span class="micro">安装文件</span><span id="hero-summary">正在读取…</span></div>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-gold" id="primary-download" href="#" aria-disabled="true" tabindex="-1">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4 19.5h16"/></svg>
+            <span class="btn-stack">
+              <span class="btn-label" id="primary-label">下载安装程序</span>
+              <span class="btn-sub" id="primary-sub">正在读取版本清单…</span>
+            </span>
+            <svg class="btn-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#files">查看全部文件
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>
+          </a>
+        </div>
+
+        <p class="hero-note">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 7.9 7.5 9.5 4.4-1.6 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12.2 2.2 2.2 4.2-4.5"/></svg>
+          <span>Windows 10 / 11（64 位） · 只需下载一个压缩包，解压后双击 BailuDirector.exe 即可使用。旧版可在应用内「设置 → 软件更新 → 检查更新」。</span>
+        </p>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="halo"></div>
+        <span class="ring ring-1"></span>
+        <span class="ring ring-2"></span>
+        <span class="ring ring-3"></span>
+        <span class="art-spark s1"></span>
+        <span class="art-spark s2"></span>
+        <span class="art-spark s3"></span>
+        <div class="seal">
+          <svg viewBox="0 0 320 320" focusable="false">
+            <defs>
+              <linearGradient id="sealBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#184237"/>
+                <stop offset=".55" stop-color="#0e2a22"/>
+                <stop offset="1" stop-color="#0a1f19"/>
+              </linearGradient>
+              <radialGradient id="sealGlow" cx=".28" cy=".18" r=".85">
+                <stop offset="0" stop-color="#82dbb9" stop-opacity=".24"/>
+                <stop offset=".6" stop-color="#82dbb9" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="sealGlyph" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fbf8ef"/>
+                <stop offset="1" stop-color="#e2dac8"/>
+              </linearGradient>
+            </defs>
+            <rect x="18" y="18" width="284" height="284" rx="62" fill="url(#sealBg)" stroke="#e8bd7b" stroke-opacity=".4" stroke-width="1.6"/>
+            <rect x="18" y="18" width="284" height="284" rx="62" fill="url(#sealGlow)"/>
+            <rect x="36" y="36" width="248" height="248" rx="46" fill="none" stroke="#f2f0e8" stroke-opacity=".16" stroke-width="1.2"/>
+            <circle cx="246" cy="86" r="13" fill="#e8bd7b"/>
+            <circle cx="246" cy="86" r="20" fill="none" stroke="#e8bd7b" stroke-opacity=".24" stroke-width="1"/>
+            <text x="160" y="224" text-anchor="middle" font-family="'STZhongsong','Songti SC','Noto Serif SC','SimSun',serif" font-size="164" font-weight="600" fill="url(#sealGlyph)">鹭</text>
+            <line x1="112" y1="253" x2="208" y2="253" stroke="#f2f0e8" stroke-opacity=".5" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="art-caption">白鹭掠水 · 一帧一境</div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="notice" role="note">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.6h.01"/></svg>
+        <p><strong>下载须知</strong>新版已打包为单个 ZIP：点击「下载」保存并解压，双击文件夹里的 BailuDirector.exe 即可使用（免安装），无需再找其它分卷。旧版可在应用内「设置 → 软件更新 → 检查更新」。</p>
+      </div>
+
+      <div class="source-banner" id="source-banner" role="status" hidden>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.8 19.5h18.4L12 4Z"/><path d="M12 10v4.2"/><path d="M12 17h.01"/></svg>
+        <span id="source-banner-text"></span>
+        <button type="button" class="retry-link" id="banner-retry">重新读取</button>
+      </div>
+
+      <div class="loading-state" id="loading-state" role="status" aria-live="polite">
+        <span class="spinner" aria-hidden="true"></span>正在读取版本清单…
+      </div>
+
+      <section class="section" id="empty-state" hidden aria-labelledby="empty-title">
+        <div class="empty-panel">
+          <div class="empty-mark" aria-hidden="true">鹭</div>
+          <p class="eyebrow" style="margin-bottom:12px"><span class="slash">/</span> WAITING FOR FIRST RELEASE</p>
+          <h2 class="empty-title" id="empty-title">尚无发布记录</h2>
+          <p class="empty-text" id="empty-text"></p>
+          <p class="empty-detail" id="empty-detail" hidden></p>
+          <pre class="codeblock empty-code"><code>python tools/publish_update.py --version &lt;版本&gt; --installer-dir release</code></pre>
+          <p class="empty-small">在项目根目录运行上述命令发布首个版本；完成后刷新本页即可。</p>
+          <div class="empty-actions">
+            <button type="button" class="btn btn-ghost" id="empty-retry">重新读取清单</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="notes" hidden aria-labelledby="notes-title">
+        <div class="section-head">
+          <div>
+            <span class="section-no">01 / RELEASE NOTES</span>
+            <h2 class="section-title" id="notes-title">本次更新</h2>
+            <p class="section-lead">每一版改了什么，先在这里说清楚。</p>
+          </div>
+        </div>
+        <div class="release-card">
+          <div class="release-aside">
+            <span class="micro">当前版本</span>
+            <div class="big" id="notes-version">—</div>
+            <div class="date" id="notes-date">—</div>
+            <span class="badge badge-jade" id="notes-channel">稳定版</span>
+            <div class="channel-line">STABLE CHANNEL · WINDOWS x64</div>
+          </div>
+          <div class="release-body">
+            <span class="notes-label">更新说明 / WHAT'S NEW</span>
+            <ul class="notes" id="notes-list"></ul>
+            <p class="muted-note" id="notes-empty" hidden>此版本未附更新说明。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="files" hidden aria-labelledby="files-title">
+        <div class="section-head">
+          <div>
+            <span class="section-no">02 / DOWNLOAD</span>
+            <h2 class="section-title" id="files-title">下载文件</h2>
+            <p class="section-lead">下方只有一个完整包。点击「下载」保存并解压，双击 BailuDirector.exe 即可使用。</p>
+          </div>
+          <span class="section-side" id="files-count">—</span>
+        </div>
+        <div class="inline-warning" id="manifest-warning" hidden></div>
+        <div class="files-list" id="files-list"></div>
+      </section>
+
+      <section class="section" id="install" aria-labelledby="install-title">
+        <div class="section-head">
+          <div>
+            <span class="section-no">03 / INSTALL</span>
+            <h2 class="section-title" id="install-title">安装与更新</h2>
+            <p class="section-lead">三步完成。无需另装 Python、ComfyUI 或 FFmpeg；模型请进入应用内「模型」页按需下载。</p>
+          </div>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <div class="step-no">STEP 01</div>
+            <h3 class="step-title">下载安装包</h3>
+            <p>点击本页的「下载」按钮，保存<strong>这一个</strong> ZIP 即可；解压后双击 BailuDirector.exe，引擎、运行时与 FFmpeg 都已包含在内，无需再找分卷，也无需配置。</p>
+          </article>
+          <article class="step">
+            <div class="step-no">STEP 02</div>
+            <h3 class="step-title">运行安装程序</h3>
+            <p>解压后双击 <code>BailuDirector.exe</code>。首次启动会做硬件能力评估并引导您补齐模型（约 42GB，一键下载）。</p>
+          </article>
+          <article class="step">
+            <div class="step-no">STEP 03</div>
+            <h3 class="step-title">旧版如何更新</h3>
+            <p>打开旧版应用，进入「设置 → 软件更新 → 检查更新」，按提示获取新版；也可以直接在本页下载新版安装包覆盖安装。建议更新前先关闭正在运行的白鹭导演台。</p>
+          </article>
+        </div>
+        <div class="update-callout">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4.5h-4.5"/></svg>
+          <div>
+            <h3>已在用旧版？</h3>
+            <p>在应用内走「<strong>设置 → 软件更新 → 检查更新</strong>」，也可以直接在本页下载新版安装包。安装包已内置推理引擎与运行环境；模型不随包分发，请在应用内「模型」页按需下载。您的作品与模型保存在用户数据目录，不随卸载程序删除；为稳妥起见，更新前建议先备份正在进行的项目。</p>
+            <p>若浏览器提示“不常下载”，请先确认文件来源与下方 SHA-256 校验值。压缩包较大（约 7GB），下载与解压期间请保持磁盘空间充足（建议 C 盘 ≥ 15GB）。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="verify" hidden aria-labelledby="verify-title">
+        <div class="section-head">
+          <div>
+            <span class="section-no">04 / VERIFY</span>
+            <h2 class="section-title" id="verify-title">校验下载</h2>
+            <p class="section-lead">若对文件完整性有疑问，可对照上方清单核对 SHA-256。数值一致，再运行安装程序。</p>
+          </div>
+        </div>
+        <div class="verify-grid">
+          <div class="verify-copy">
+            <p>每个文件的 <strong>SHA-256</strong> 指纹与精确字节数已列在「下载文件」中。下载完成后，可核对指纹是否完全一致；<strong>哈希不一致则请勿运行，重新下载该文件。</strong></p>
+            <p>在存放安装包的文件夹中打开 PowerShell，执行右侧命令即可与本页 SHA-256 对照。</p>
+            <p>不使用 PowerShell 时，也可以在命令提示符中执行 <code>certutil -hashfile "文件名" SHA256</code>。</p>
+            <p class="verify-note">下载地址使用相对路径，因此可将整个 <code>update-site/</code> 目录原样托管到任意静态服务器、对象存储或 Nginx。若站点经 CDN 缓存，发布新版本后请刷新 <code>latest.json</code> 与首页缓存。</p>
+          </div>
+          <div class="verify-panel" id="verify-dynamic" hidden>
+            <div class="code-head">
+              <span class="code-lang">POWERSHELL</span>
+              <button type="button" class="copy-btn" id="copy-ps" data-copy="" aria-label="复制校验命令">复制命令</button>
+            </div>
+            <pre class="codeblock"><code id="ps-command"></code></pre>
+            <p class="code-hint" id="ps-filename"></p>
+            <p class="verify-note">将命令输出中的哈希值与上方清单逐位比对（大小写不敏感）。</p>
+          </div>
+          <p class="muted-note" id="verify-empty" hidden>发布清单就绪后，这里会给出对应安装程序的校验命令与文件名。</p>
+        </div>
+      </section>
+
+      <section class="section" id="history" hidden aria-labelledby="history-title">
+        <div class="section-head">
+          <div>
+            <span class="section-no">05 / ARCHIVE</span>
+            <h2 class="section-title" id="history-title">历史版本</h2>
+            <p class="section-lead">旧版本会保留在 <code class="inline-code">releases/</code> 目录，供需要时回看或回退下载。</p>
+          </div>
+        </div>
+        <div class="history-list" id="history-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="brand-mark" aria-hidden="true">鹭<i></i></span>
+          <div>
+            <div class="footer-name">白鹭导演台</div>
+            <div class="footer-sub">BAILU DIRECTOR · RELEASE DESK</div>
+          </div>
+        </div>
+        <div class="footer-meta">
+          <span id="data-source">正在读取版本清单…</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <button type="button" class="link-btn" id="footer-retry">重新读取</button>
+          <span class="sep" aria-hidden="true">·</span>
+          <a class="footer-link" href="demo/latest.json" title="演示 / 测试更新清单，非正式版本">演示 Feed（仅测试）</a>
+        </div>
+      </div>
+      <p class="footer-note">演示 Feed 仅用于验证「检查更新 → 下载 → 校验」流程，不是正式版本，也不可安装；正式版本请以本页最新清单为准。本站为纯静态页面，不包含后端、统计或第三方脚本。下载文件来自同目录 <code>latest.json</code> 所指向的相对路径。</p>
+      <div class="footer-base">
+        <span>© <span id="year">2026</span> 白鹭导演台 · 保留所有权利</span>
+        <span class="motto">静候下一镜。</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="site-data.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var SNAPSHOT = window.__BAILU_SNAPSHOT__ || null;
+      var SNAPSHOT_HISTORY = Array.isArray(window.__BAILU_HISTORY__) ? window.__BAILU_HISTORY__ : [];
+      var state = { manifest: null, source: 'none', error: '', history: [], busy: false };
+      var toastTimer = null;
+
+      function $(id) { return document.getElementById(id); }
+      var ui = {
+        main: $('main'),
+        heroVersion: $('hero-version'), heroChannel: $('hero-channel'), heroDate: $('hero-date'), heroSummary: $('hero-summary'),
+        primary: $('primary-download'), primaryLabel: $('primary-label'), primarySub: $('primary-sub'),
+        loading: $('loading-state'), empty: $('empty-state'), emptyTitle: $('empty-title'), emptyText: $('empty-text'), emptyDetail: $('empty-detail'),
+        sourceBanner: $('source-banner'), sourceBannerText: $('source-banner-text'), bannerRetry: $('banner-retry'),
+        notes: $('notes'), files: $('files'), verify: $('verify'), history: $('history'),
+        notesVersion: $('notes-version'), notesDate: $('notes-date'), notesChannel: $('notes-channel'), notesList: $('notes-list'), notesEmpty: $('notes-empty'),
+        filesCount: $('files-count'), filesList: $('files-list'), manifestWarning: $('manifest-warning'),
+        verifyDynamic: $('verify-dynamic'), verifyEmpty: $('verify-empty'), psCommand: $('ps-command'), psFilename: $('ps-filename'), copyPs: $('copy-ps'),
+        historyList: $('history-list'), dataSource: $('data-source'), footerRetry: $('footer-retry'), emptyRetry: $('empty-retry'), year: $('year'),
+        toast: $('toast')
+      };
+
+      function esc(value) {
+        return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      function formatBytes(n) {
+        if (typeof n !== 'number' || !isFinite(n) || n < 0) return '—';
+        if (n < 1024) return n + ' B';
+        var units = ['KB', 'MB', 'GB', 'TB'];
+        var v = n, i = -1;
+        do { v = v / 1024; i++; } while (v >= 1024 && i < units.length - 1);
+        return v.toFixed(v >= 100 ? 1 : 2) + ' ' + units[i];
+      }
+
+      function formatDate(iso, withTime) {
+        if (!iso) return '—';
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return String(iso);
+        var opts = { year: 'numeric', month: 'long', day: 'numeric' };
+        if (withTime) { opts.hour = '2-digit'; opts.minute = '2-digit'; opts.hour12 = false; }
+        try { return new Intl.DateTimeFormat('zh-CN', opts).format(d); } catch (e) { return d.toLocaleString(); }
+      }
+
+      function nowClock() {
+        try {
+          return new Intl.DateTimeFormat('zh-CN', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(new Date());
+        } catch (e) { return new Date().toTimeString().slice(0, 8); }
+      }
+
+      // 只接受相对路径：拒绝协议、绝对路径与上级目录，并对中文/空格做 URL 编码。
+      function safeBundleUrl(raw) {
+        if (typeof raw !== 'string') return null;
+        var v = raw.trim();
+        if (/^https:\/\//i.test(v)) return v;
+        return safeRelativeUrl(v);
+      }
+
+      function safeRelativeUrl(raw) {
+        if (typeof raw !== 'string') return null;
+        var value = raw.trim();
+        if (!value || /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(value)) return null;
+        if (value.charAt(0) === '/' || value.charAt(0) === '\\') return null;
+        var parts = value.replace(/\\/g, '/').split('/');
+        if (parts.some(function (p) { return p === '..' || p === '.'; })) return null;
+        try {
+          return parts.filter(function (p) { return p !== ''; }).map(function (p) {
+            var decoded = p;
+            try { decoded = decodeURIComponent(p); } catch (e) { /* 保留原样 */ }
+            return encodeURIComponent(decoded);
+          }).join('/');
+        } catch (e) { return null; }
+      }
+
+      function normalizeManifest(raw) {
+        if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { ok: false, error: '清单不是有效的 JSON 对象' };
+        var version = typeof raw.version === 'string' ? raw.version.trim().replace(/^v/i, '') : '';
+        if (!version) return { ok: false, error: '清单缺少 version 字段' };
+        var files = [];
+        var problems = [];
+        if (Array.isArray(raw.files)) {
+          raw.files.forEach(function (item, index) {
+            if (!item || typeof item !== 'object') { problems.push('第 ' + (index + 1) + ' 个文件信息无效'); return; }
+            var name = typeof item.name === 'string' ? item.name.trim() : '';
+            if (!name) { problems.push('第 ' + (index + 1) + ' 个文件缺少文件名'); return; }
+            var href = safeBundleUrl(item.url);
+            if (!href) { problems.push('文件「' + name + '」的下载地址不是安全的相对路径'); return; }
+            var sizeNum = Number(item.size);
+            var size = (item.size !== null && item.size !== '' && isFinite(sizeNum) && sizeNum >= 0) ? sizeNum : null;
+            var sha = typeof item.sha256 === 'string' && /^[0-9a-f]{64}$/i.test(item.sha256) ? item.sha256.toLowerCase() : '';
+            files.push({ name: name, href: href, size: size, sha256: sha, rawUrl: item.url });
+          });
+        } else {
+          problems.push('清单缺少 files 列表');
+        }
+        // 单文件完整包（ZIP）优先用于网页下载；客户端 updater 仍按 files 自动下载分卷。
+        if (raw.bundle && typeof raw.bundle === 'object') {
+          var b = raw.bundle;
+          var bn = typeof b.name === 'string' ? b.name.trim() : '';
+          var bh = safeBundleUrl(b.url);
+          var bsNum = Number(b.size);
+          var bs = isFinite(bsNum) && bsNum >= 0 ? bsNum : null;
+          var bsha = typeof b.sha256 === 'string' && /^[0-9a-f]{64}$/i.test(b.sha256) ? b.sha256.toLowerCase() : '';
+          if (bn && bh && bsha) files = [{ name: bn, href: bh, size: bs, sha256: bsha, rawUrl: b.url }];
+        }
+        var notes = [];
+        if (typeof raw.notes === 'string') {
+          notes = raw.notes.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        } else if (Array.isArray(raw.notes)) {
+          notes = raw.notes.filter(function (n) { return typeof n === 'string' && n.trim(); }).map(function (n) { return n.trim(); });
+        }
+        return {
+          ok: true,
+          app: typeof raw.app === 'string' ? raw.app : '',
+          channel: typeof raw.channel === 'string' ? raw.channel : '',
+          version: version,
+          publishedAt: typeof raw.published_at === 'string' ? raw.published_at : '',
+          notes: notes,
+          files: files,
+          problems: problems
+        };
+      }
+
+      function setBusy(busy) {
+        state.busy = busy;
+        [ui.emptyRetry, ui.bannerRetry, ui.footerRetry].forEach(function (btn) { if (btn) btn.disabled = busy; });
+        if (ui.main) ui.main.setAttribute('aria-busy', busy ? 'true' : 'false');
+      }
+
+      function showToast(message) {
+        if (!ui.toast) return;
+        ui.toast.textContent = message;
+        ui.toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { ui.toast.classList.remove('show'); }, 2200);
+      }
+
+      async function copyText(text) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+            return true;
+          }
+        } catch (e) { /* 使用降级方案 */ }
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '0';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          var ok = document.execCommand('copy');
+          ta.remove();
+          return ok;
+        } catch (e) { return false; }
+      }
+
+      function fileRole(f, index) {
+        var bin = /-(\d+)\.bin$/i.exec(f.name);
+        if (bin) return '分卷 ' + parseInt(bin[1], 10);
+        if (/\.exe$/i.test(f.name)) return '安装程序';
+        return '文件 ' + (index + 1);
+      }
+
+      const ICON_DOWNLOAD = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M5 20h14"/></svg>';
+
+      function disablePrimary(label, sub) {
+        ui.primaryLabel.textContent = label;
+        ui.primarySub.textContent = sub;
+        ui.primary.setAttribute('aria-disabled', 'true');
+        ui.primary.removeAttribute('href');
+        ui.primary.removeAttribute('download');
+        ui.primary.tabIndex = -1;
+      }
+
+      function renderEmpty() {
+        ui.loading.hidden = true;
+        ui.empty.hidden = false;
+        ui.notes.hidden = true;
+        ui.files.hidden = true;
+        ui.verify.hidden = true;
+        ui.history.hidden = true;
+        ui.sourceBanner.hidden = true;
+        ui.heroVersion.textContent = '—';
+        ui.heroChannel.hidden = true;
+        ui.heroDate.textContent = '—';
+        ui.heroDate.removeAttribute('title');
+        ui.heroSummary.textContent = '等待首次发布';
+        disablePrimary('暂无安装包', '敬请期待首次发布');
+        var is404 = /HTTP\s*404/i.test(state.error || '');
+        ui.emptyTitle.textContent = is404 ? '尚无发布记录' : '暂时无法读取版本清单';
+        ui.emptyText.textContent = is404
+          ? '更新站已经就绪，但还没有发布记录。管理员可在项目根目录运行下方命令发布首个版本；发布完成后刷新本页，即可看到最新版本、更新说明与全部安装文件。'
+          : '当前无法从同目录读取 latest.json，因此暂时不能展示版本信息。若您正在本地直接打开本页，请改用静态服务器访问；若正在公网访问，请稍后重试，或联系站点管理员确认清单是否已上传。';
+        ui.emptyDetail.hidden = !state.error;
+        ui.emptyDetail.textContent = state.error ? ('技术信息：' + state.error) : '';
+        ui.dataSource.textContent = '未读取到版本清单';
+        document.title = '白鹭导演台 · 官网与下载';
+      }
+
+      function renderNotes(m) {
+        ui.notesVersion.textContent = 'v' + m.version;
+        ui.notesDate.textContent = formatDate(m.publishedAt, true);
+        ui.notesDate.title = m.publishedAt || '';
+        ui.notesChannel.textContent = m.channel === 'stable' ? '稳定版' : (m.channel || '发布版');
+        if (!m.notes.length) {
+          ui.notesList.hidden = true;
+          ui.notesEmpty.hidden = false;
+          ui.notesList.innerHTML = '';
+          return;
+        }
+        ui.notesList.hidden = false;
+        ui.notesEmpty.hidden = true;
+        ui.notesList.innerHTML = m.notes.map(function (note) { return '<li>' + esc(note) + '</li>'; }).join('');
+      }
+
+      function renderFiles(m) {
+        var total = m.files.reduce(function (sum, f) { return sum + (f.size || 0); }, 0);
+        ui.filesCount.textContent = m.files.length ? (m.files.length + ' 个文件 · ' + formatBytes(total)) : '暂无文件';
+        var warnings = m.problems.slice();
+        if (!m.files.length) warnings.unshift('当前清单没有列出任何可下载文件。');
+        if (warnings.length) {
+          ui.manifestWarning.hidden = false;
+          ui.manifestWarning.textContent = '清单提示：' + warnings.join('；');
+        } else {
+          ui.manifestWarning.hidden = true;
+          ui.manifestWarning.textContent = '';
+        }
+        if (!m.files.length) {
+          ui.filesList.innerHTML = '<p class="muted-note">该版本暂未附带可下载文件，请稍后再试或联系站点管理员。</p>';
+          return;
+        }
+        ui.filesList.innerHTML = m.files.map(function (f, index) {
+          var primary = index === 0;
+          var role = fileRole(f, index);
+          var sizeLine = f.size == null
+            ? '<span>大小未提供</span>'
+            : '<span>' + esc(formatBytes(f.size)) + '</span><span class="dot-sep" aria-hidden="true">·</span><span>' + esc(f.size.toLocaleString('en-US')) + ' 字节</span>';
+          var hashLine = f.sha256
+            ? '<code class="hash" title="' + esc(f.sha256) + '">' + esc(f.sha256) + '</code>' +
+              '<button type="button" class="copy-btn" data-copy="' + esc(f.sha256) + '" aria-label="复制 ' + esc(f.name) + ' 的 SHA-256">复制</button>'
+            : '<span class="hash-missing">清单未提供 SHA-256</span>';
+          return '<article class="file-card' + (primary ? ' is-primary' : '') + '">' +
+            '<div class="file-num" aria-hidden="true">' + String(index + 1).padStart(2, '0') + '</div>' +
+            '<div class="file-main">' +
+              '<div class="file-head"><h3 class="file-name">' + esc(f.name) + '</h3>' +
+                '<span class="tag ' + (primary ? 'tag-gold' : 'tag-ghost') + '">' + esc(role) + '</span>' +
+                (primary ? '<span class="tag tag-ghost">主文件</span>' : '') +
+              '</div>' +
+              '<p class="file-meta">' + sizeLine + '</p>' +
+              '<div class="hash-row"><span class="hash-label">SHA-256</span>' + hashLine + '</div>' +
+            '</div>' +
+            '<div class="file-action"><a class="dl-btn" href="' + esc(f.href) + '" download="' + esc(f.name) + '" aria-label="下载 ' + esc(f.name) + '">下载 ' + ICON_DOWNLOAD + '</a></div>' +
+          '</article>';
+        }).join('');
+      }
+
+      function renderVerify(m) {
+        var first = m.files[0];
+        if (!first) {
+          ui.verifyDynamic.hidden = true;
+          ui.verifyEmpty.hidden = false;
+          return;
+        }
+        ui.verifyDynamic.hidden = false;
+        ui.verifyEmpty.hidden = true;
+        var cmd = "Get-FileHash -Algorithm SHA256 -LiteralPath '.\\" + first.name.replace(/'/g, "''") + "'";
+        ui.psCommand.textContent = cmd;
+        ui.copyPs.setAttribute('data-copy', cmd);
+        ui.psFilename.textContent = '对应文件：' + first.name + '。若当前命令行不在该文件所在目录，请先 cd 到下载文件夹，或填写完整路径。';
+      }
+
+      function renderHistory(m) {
+        var current = m.version;
+        var older = state.history.filter(function (entry) { return entry && entry.version && entry.version !== current; });
+        if (!older.length) {
+          ui.history.hidden = true;
+          ui.historyList.innerHTML = '';
+          return;
+        }
+        ui.history.hidden = false;
+        ui.historyList.innerHTML = older.map(function (entry) {
+          var total = entry.files.reduce(function (sum, f) { return sum + (f.size || 0); }, 0);
+          var notes = entry.notes.length
+            ? '<ul class="notes">' + entry.notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>'
+            : '<p class="muted-note" style="padding-top:14px">此版本未附更新说明。</p>';
+          var files = entry.files.map(function (f) {
+            return '<a class="history-file" href="' + esc(f.href) + '" download="' + esc(f.name) + '">' + esc(f.name) +
+              '<span>' + (f.size == null ? '大小未知' : esc(formatBytes(f.size))) + '</span></a>';
+          }).join('');
+          return '<details class="history-item">' +
+            '<summary>' +
+              '<span class="history-ver">v' + esc(entry.version) + '</span>' +
+              '<span class="history-date">' + esc(formatDate(entry.publishedAt, true)) + '</span>' +
+              '<span class="history-count">' + entry.files.length + ' 个文件' + (entry.files.length ? ' · ' + esc(formatBytes(total)) : '') + '</span>' +
+              '<span class="history-toggle">查看详情</span>' +
+            '</summary>' +
+            '<div class="history-body">' + notes +
+              (files ? '<div class="history-files">' + files + '</div>' : '') +
+            '</div>' +
+          '</details>';
+        }).join('');
+      }
+
+      function renderManifest() {
+        var m = state.manifest;
+        ui.loading.hidden = true;
+        ui.empty.hidden = true;
+        ui.notes.hidden = false;
+        ui.files.hidden = false;
+        ui.verify.hidden = false;
+
+        ui.heroVersion.textContent = 'v' + m.version;
+        ui.heroChannel.hidden = !m.channel;
+        ui.heroChannel.textContent = m.channel === 'stable' ? '稳定版' : (m.channel || '发布版');
+        ui.heroDate.textContent = formatDate(m.publishedAt);
+        ui.heroDate.title = m.publishedAt || '';
+        var total = m.files.reduce(function (sum, f) { return sum + (f.size || 0); }, 0);
+        ui.heroSummary.textContent = m.files.length ? (m.files.length + ' 个文件 · ' + formatBytes(total)) : '暂未提供文件';
+        document.title = '白鹭导演台 v' + m.version + ' · 官网与下载';
+
+        var first = m.files[0];
+        if (first) {
+          var primarySize = first.size != null ? formatBytes(first.size) : null;
+          ui.primary.href = first.href;
+          ui.primary.setAttribute('download', first.name);
+          ui.primary.removeAttribute('aria-disabled');
+          ui.primary.tabIndex = 0;
+          ui.primaryLabel.textContent = /\.zip$/i.test(first.name) ? '下载完整包' : '下载安装程序';
+          ui.primarySub.textContent = [primarySize, 'Windows 10 / 11 · 64 位'].filter(Boolean).join(' · ');
+          ui.primary.setAttribute('aria-label', '下载安装程序 ' + first.name);
+        } else {
+          disablePrimary('暂无安装包', '该版本暂未附带文件');
+        }
+
+        if (state.source === 'snapshot') {
+          ui.sourceBanner.hidden = false;
+          ui.sourceBannerText.textContent = '实时清单读取失败' + (state.error ? '（' + state.error + '）' : '') + '，当前显示最近一次发布快照，内容可能不是最新。';
+        } else {
+          ui.sourceBanner.hidden = true;
+        }
+
+        renderNotes(m);
+        renderFiles(m);
+        renderVerify(m);
+        renderHistory(m);
+
+        ui.dataSource.textContent = state.source === 'live'
+          ? '数据源 latest.json · 已同步 ' + nowClock()
+          : '数据源：发布快照 · 读取于 ' + nowClock();
+      }
+
+      function render() {
+        if (!state.manifest) { renderEmpty(); return; }
+        renderManifest();
+      }
+
+      async function fetchHistory() {
+        var fallback = SNAPSHOT_HISTORY.map(normalizeManifest).filter(function (n) { return n.ok; });
+        try {
+          var res = await fetch('history.json?_=' + Date.now(), { cache: 'no-store' });
+          if (!res.ok) return fallback;
+          var raw = await res.json();
+          var list = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.releases) ? raw.releases : []);
+          var norm = list.map(normalizeManifest).filter(function (n) { return n.ok; });
+          return norm.length ? norm : fallback;
+        } catch (e) { return fallback; }
+      }
+
+      function syncFooter() {
+        if (ui.year) ui.year.textContent = String(new Date().getFullYear());
+      }
+
+      async function loadAll() {
+        if (state.busy) return;
+        setBusy(true);
+        ui.loading.hidden = false;
+        ui.empty.hidden = true;
+        ui.sourceBanner.hidden = true;
+        var manifest = null, source = 'none', error = '', history = [];
+        try {
+          var res = await fetch('latest.json?_=' + Date.now(), { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          var raw;
+          try { raw = await res.json(); } catch (e) { throw new Error('latest.json 不是合法的 JSON'); }
+          var norm = normalizeManifest(raw);
+          if (!norm.ok) throw new Error(norm.error);
+          manifest = norm;
+          source = 'live';
+        } catch (err) {
+          error = (err && err.message) ? err.message : '网络不可用';
+          if (SNAPSHOT) {
+            var snap = normalizeManifest(SNAPSHOT);
+            if (snap.ok) { manifest = snap; source = 'snapshot'; }
+          }
+        }
+        if (source === 'live') {
+          history = await fetchHistory();
+        } else if (source === 'snapshot') {
+          history = SNAPSHOT_HISTORY.map(normalizeManifest).filter(function (n) { return n.ok; });
+        }
+        state.manifest = manifest;
+        state.source = source;
+        state.error = error;
+        state.history = history;
+        ui.loading.hidden = true;
+        render();
+        setBusy(false);
+      }
+
+      document.addEventListener('click', async function (event) {
+        var target = event.target;
+        var btn = target && target.closest ? target.closest('[data-copy]') : null;
+        if (!btn) return;
+        var text = btn.getAttribute('data-copy') || '';
+        if (!text) return;
+        var ok = await copyText(text);
+        if (!ok) { showToast('复制失败，请手动选择文本复制'); return; }
+        if (!btn.dataset.originalText) btn.dataset.originalText = btn.textContent;
+        var original = btn.dataset.originalText;
+        btn.textContent = '已复制';
+        btn.classList.add('copied');
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(function () {
+          btn.textContent = original;
+          btn.classList.remove('copied');
+        }, 1800);
+        showToast(btn.id === 'copy-ps' ? '校验命令已复制' : 'SHA-256 已复制');
+      });
+
+      ui.primary.addEventListener('click', function (event) {
+        if (ui.primary.getAttribute('aria-disabled') === 'true') event.preventDefault();
+      });
+      [ui.bannerRetry, ui.emptyRetry, ui.footerRetry].forEach(function (btn) {
+        if (btn) btn.addEventListener('click', loadAll);
+      });
+      window.addEventListener('pageshow', function (event) {
+        if (event.persisted) loadAll();
+      });
+
+      syncFooter();
+      loadAll();
+    })();
+  </script>
+</body>
+</html>
