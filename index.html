@@ -8,6 +8,7 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#07100d">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230e2a22'/%3E%3Ctext x='32' y='47' text-anchor='middle' font-size='38' font-family='serif' fill='%23f2f0e8'%3E%E9%B9%AD%3C/text%3E%3Ccircle cx='50' cy='14' r='4' fill='%23e8bd7b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="feedback.css">
   <style>
     :root {
       --bg: #07100d;
@@ -690,6 +691,7 @@
         <a href="#files">下载文件</a>
         <a href="#install">安装指引</a>
         <a href="#verify">校验文件</a>
+        <a href="#feedback">留言反馈</a>
       </nav>
       <span class="header-tag"><span class="dot" aria-hidden="true"></span>WINDOWS · 64 BIT</span>
     </div>
@@ -916,6 +918,73 @@
         </div>
         <div class="history-list" id="history-list"></div>
       </section>
+
+      <section class="section" id="feedback" aria-labelledby="feedback-title">
+        <div class="section-head">
+          <div>
+            <span class="section-no">06 / FEEDBACK</span>
+            <h2 class="section-title" id="feedback-title">留言与反馈</h2>
+            <p class="section-lead">用的时候遇到了问题，想要的工作流，或者只是想说一句体验如何——都可以留在这里。每一条留言都会公开保留，并被定期查看、分拣和跟进。</p>
+          </div>
+        </div>
+
+        <div class="fb-notice">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+          <div><b>留言通过 GitHub Issues 公开保存。</b>发布新留言或回复需要登录 GitHub（免费账号即可），只浏览不需要登录。请不要写密码、密钥、手机号等敏感信息；写下的内容会公开展示，也可能被用于改进产品。</div>
+        </div>
+
+        <div class="fb-grid">
+          <form class="fb-form-card" id="fb-form" novalidate>
+            <h3 class="fb-form-title">写一条反馈</h3>
+            <p class="fb-form-sub">填写后会打开 GitHub 的发布页，标题和正文已替您填好；点一次「Submit new issue」就发布了。</p>
+            <div class="fb-row2">
+              <div class="fb-field">
+                <label for="fb-name">怎么称呼您 <span class="opt">选填</span></label>
+                <input class="fb-input" id="fb-name" name="name" type="text" maxlength="40" autocomplete="nickname" placeholder="例如：小林 / 匿名">
+              </div>
+              <div class="fb-field">
+                <label for="fb-kind">反馈类型</label>
+                <select class="fb-select" id="fb-kind" name="kind">
+                  <option value="问题">问题 / Bug</option>
+                  <option value="建议">功能建议</option>
+                  <option value="体验">使用体验</option>
+                  <option value="工作流需求">工作流需求</option>
+                  <option value="其他">其他</option>
+                </select>
+              </div>
+            </div>
+            <div class="fb-field">
+              <label for="fb-content">想说的内容 <span class="opt">必填，5–1500 字</span></label>
+              <textarea class="fb-textarea" id="fb-content" name="content" maxlength="1500" required placeholder="例如：导入一个 ComfyUI 工作流后，右侧参数只出现了宽高，没有出现步数。我的工作流是……&#10;（请描述：您做了什么、期待什么、实际发生了什么；不要贴密钥或隐私信息。）"></textarea>
+            </div>
+            <div class="fb-field">
+              <label for="fb-contact">联系方式 <span class="opt">选填，会公开显示</span></label>
+              <input class="fb-input" id="fb-contact" name="contact" type="text" maxlength="120" autocomplete="off" placeholder="邮箱 / 站内账号；希望私下联系再填">
+            </div>
+            <div class="fb-actions">
+              <button class="fb-submit" type="submit" id="fb-submit">打开 GitHub 发布页 →</button>
+              <button class="fb-btn" type="button" id="fb-clear">清空</button>
+            </div>
+            <div class="fb-msg" id="fb-msg" role="status" aria-live="polite"></div>
+            <p class="fb-hint" style="margin-top:10px">也可以直接到 <a href="https://github.com/065427/bailu-director/issues" target="_blank" rel="noopener noreferrer" style="color:var(--muted)">GitHub Issues</a> 新建或回复。反馈区只读取公开 Issue，不读取您的任何本机数据。</p>
+          </form>
+
+          <div class="fb-feed" aria-live="polite">
+            <div class="fb-feed-head">
+              <div>
+                <h3 class="fb-feed-title">大家在说 <span class="fb-when" id="fb-count" style="font-family:var(--sans);font-weight:400"></span></h3>
+                <div class="fb-feed-meta" id="fb-last">正在读取最新反馈…</div>
+              </div>
+              <div class="fb-feed-tools">
+                <button class="fb-btn" type="button" id="fb-refresh">刷新反馈</button>
+                <a class="fb-btn fb-btn--link" href="https://github.com/065427/bailu-director/issues" target="_blank" rel="noopener noreferrer">全部反馈 ↗</a>
+              </div>
+            </div>
+            <div class="fb-list" id="fb-list"><div class="fb-empty">正在读取反馈…</div></div>
+            <p class="fb-foot-note">反馈来自本仓库公开的 GitHub Issues（带 <code>feedback</code> 标签）。回复与状态跟踪也在 GitHub 上；页面只做展示，不保存任何访客信息。</p>
+          </div>
+        </div>
+      </section>
     </div>
   </main>
 
@@ -937,7 +1006,7 @@
           <a class="footer-link" href="demo/latest.json" title="演示 / 测试更新清单，非正式版本">演示 Feed（仅测试）</a>
         </div>
       </div>
-      <p class="footer-note">演示 Feed 仅用于验证「检查更新 → 下载 → 校验」流程，不是正式版本，也不可安装；正式版本请以本页最新清单为准。本站为纯静态页面，不包含后端、统计或第三方脚本。下载文件来自同目录 <code>latest.json</code> 所指向的相对路径。</p>
+      <p class="footer-note">演示 Feed 仅用于验证「检查更新 → 下载 → 校验」流程，不是正式版本，也不可安装；正式版本请以本页最新清单为准。本站为纯静态页面，不设自建后端与统计；留言反馈通过 GitHub Issues 公开保存（页面会向 api.github.com 读取反馈列表）。下载文件来自同目录 <code>latest.json</code> 所指向的路径。</p>
       <div class="footer-base">
         <span>© <span id="year">2026</span> 白鹭导演台 · 保留所有权利</span>
         <span class="motto">静候下一镜。</span>
@@ -948,6 +1017,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script src="site-data.js"></script>
+  <script src="feedback.js"></script>
   <script>
     (function () {
       'use strict';
