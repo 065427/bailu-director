@@ -2,9 +2,10 @@
   "schema": 1,
   "app": "BailuDirector",
   "channel": "stable",
-  "version": "1.1.1",
-  "published_at": "2026-12-27T04:14:08+08:00",
+  "version": "1.1.2",
+  "published_at": "2026-12-27T14:48:11+08:00",
   "notes": [
+    "品牌图标统一：BailuDirector.exe 嵌入白鹭「鹭」字深绿图标；桌面/开始菜单快捷方式改用随包 app_icon.ico；从 1.1.2 安装/重装后快捷方式显示品牌图标（不再显示 Python 默认图标）。",
     "角色音色绑定：每张参考图下方可选择克隆声音（克隆语音生成结果 / 我的音色样本 / 不选交给工作流）；最多 3 个不同声音，自动追加 <Picture N> → <Audio M> 映射，不选则由工作流自行生成。",
     "修复「打开文件夹 / 打开下载文件夹」弹窗：不再尝试用 explorer.exe 子进程、WMI 或计划任务拉起资源管理器，避免出现「explorer.exe - 应用程序无法正常启动(0xc0000142)」错误框；系统不允许时会直接列出内置文件列表（可复制路径、保存成片、去作品页）。",
     "修复角色音色草稿 `voice_key` 在生成提交的素材规范化阶段丢失的问题；已删除/失效声音与超出槽位（超过 3 段独立参考音频）会在生成前给出明确提示并拦下。",
@@ -15,16 +16,16 @@
   "page": "index.html",
   "files": [
     {
-      "name": "BailuDirector_v1.1.1_Setup.exe",
-      "url": "https://065427.github.io/bailu-director/downloads/BailuDirector_v1.1.1_Setup.exe",
-      "size": 82944,
-      "sha256": "712f8fde37e0208238f4673a779967d037a22154ea80343ff0809ad3f477c930"
+      "name": "BailuDirector_v1.1.2_Setup.exe",
+      "url": "https://065427.github.io/bailu-director/downloads/BailuDirector_v1.1.2_Setup.exe",
+      "size": 83456,
+      "sha256": "b078a95711a77ef7922c1235a1c5938086648b28d10a5300a405c15f2f3e03cc"
     }
   ],
   "bundle": {
-    "name": "白鹭导演台_v1.1.1_一键安装器.exe",
-    "url": "downloads/BailuDirector_v1.1.1_Setup.exe",
-    "size": 82944,
-    "sha256": "712f8fde37e0208238f4673a779967d037a22154ea80343ff0809ad3f477c930"
+    "name": "白鹭导演台_v1.1.2_一键安装器.exe",
+    "url": "downloads/BailuDirector_v1.1.2_Setup.exe",
+    "size": 83456,
+    "sha256": "b078a95711a77ef7922c1235a1c5938086648b28d10a5300a405c15f2f3e03cc"
   }
 }
