@@ -1,8 +1,40 @@
 {
   "schema": 1,
   "app": "BailuDirector",
-  "updated_at": "2026-12-27T14:48:11+08:00",
+  "updated_at": "2026-12-27T18:31:41+08:00",
   "releases": [
+    {
+      "schema": 1,
+      "app": "BailuDirector",
+      "channel": "stable",
+      "version": "1.2.0",
+      "published_at": "2026-12-27T18:31:41+08:00",
+      "notes": [
+        "全新「剧本成片」：把一份中文剧本交给白鹭，自动拆镜、写分镜提示词、生成角色定妆照与场景设定图、给角色分配音色、逐镜调用现有 H3 二采工作流，再自动拼接、烧录字幕，输出一部完整短片。",
+        "每镜提示词硬性 ≥1500 字（总字数与中文字符数都 ≥1500；本轮实测 10 镜为 2,144–2,325 字/镜（中文字符 1,506–1,685）），并自动采用 H3 原生的 subject_definitions / summary / retention_analysis / detailed_description 结构绑定人物与场景；每镜入队前强制提示词预检与长度检查。",
+        "角色一致性：同一角色沿用同一张 FLUX.2 klein 4B 定妆照 + 固定音色；场景沿用同一张空镜；同屏 ≤3 角色、每镜 ≤3 路独立音色；镜头间以动作、视线、道具与光线衔接；完成后可用「继续生成」从断点续跑。",
+        "新增 8 种随包内置音色：由现有 VoxCPM2 Voice Design 离线预生成（青年女声 ×3、温厚女声、清冷女声、少年/清朗/沉稳/播音男声），不用 edge-tts 在线音色；自动按性别、年龄与气质分配，并注册到声音克隆音色库。",
+        "首次点「一键自动成片」会自动从 ModelScope 下载短剧组件：Qwen3.5-4B（约 8.7GB，Apache-2.0）与 FLUX.2 klein 4B（约 15.9GB，Apache-2.0），共约 24.6GB，支持断点续传、SHA-256 校验；约 7 分钟一次下载后，短片生成全程本地离线。",
+        "新增「剧本成片」页面：剧本输入 / 导入 txt·md、示例剧本、画幅/档位/镜头数/风格选择、五阶段实时进度、角色与音色卡、10–12 镜分镜列表（每镜显示提示词字数、可看完整提示词/播这一镜）、成片首映与下载、成片档案、取消/继续/删除。",
+        "成片可直接播放与保存：H.264 / AAC / faststart，中文字幕（微软雅黑，libass）按实际镜头时长对齐烧录；片头剧名、片尾品牌；不会自动播放出声。",
+        "保留 1.1.2 全部功能与修复：品牌图标/快捷方式、打开文件夹安全兜底（不再弹 explorer 0xc0000142）、角色音色绑定、提示词预检、官网收藏量/下载量等。"
+      ],
+      "page": "index.html",
+      "files": [
+        {
+          "name": "BailuDirector_v1.2.0_Setup.exe",
+          "url": "https://065427.github.io/bailu-director/downloads/BailuDirector_v1.2.0_Setup.exe",
+          "size": 83456,
+          "sha256": "54df2fd02e62839bd11c4518510a184b6aad2770e5fda12adc16bb2735120070"
+        }
+      ],
+      "bundle": {
+        "name": "白鹭导演台_v1.2.0_一键安装器.exe",
+        "url": "downloads/BailuDirector_v1.2.0_Setup.exe",
+        "size": 83456,
+        "sha256": "54df2fd02e62839bd11c4518510a184b6aad2770e5fda12adc16bb2735120070"
+      }
+    },
     {
       "schema": 1,
       "app": "BailuDirector",
