@@ -1,5 +1,5 @@
 /* ==========================================================================
-   065427 · 作品集 — main.js
+   信使来送信 · 作品集 — main.js
    --------------------------------------------------------------------------
    Everything here is plain browser JavaScript. No build step, no framework.
    The gallery is generated from the files inside the GitHub repo folders:

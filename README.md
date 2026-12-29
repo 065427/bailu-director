@@ -3,7 +3,7 @@
 - 官网与下载：https://065427.github.io/bailu-director/
 - 个人作品集：https://065427.github.io/bailu-director/works/
 
-本仓库同时托管白鹭导演台官网与 065427 的个人作品集。
+本仓库同时托管白鹭导演台官网与「信使来送信」的个人作品集。
 
 ## 作品上传说明
 
@@ -79,7 +79,7 @@ works/
   assets/vendor/          model-viewer 4.4.0 + LICENSE
 ```
 
-- 想改名字、简介、联系方式：改 `works/index.html` 中对应的文字即可；页面目前使用 GitHub 用户名 `065427` 作为署名。
+- 想改名字、简介、联系方式：改 `works/index.html` 中对应的文字即可；页面署名为「信使来送信」，GitHub 账号与仓库路径仍为 `065427`。
 - 想调整栏目名称或顺序：改 `works/assets/js/config.js` 的 `categories`。栏目的 `id` 必须与仓库根目录的文件夹名一致（`原画` / `设定` / `模型`）。
 - 直达链接：`.../works/?cat=art`（原画）、`?cat=design`（设定）、`?cat=model`（模型）。筛选按钮与栏目入口会自动更新这个参数。
 - 换仓库或分支时：改 `config.js` 里的 `owner`、`repo`、`branch`、`contentBase`、`githubBase`。
