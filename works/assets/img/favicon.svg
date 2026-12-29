@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#c14028"/>
+  <rect x="5.5" y="5.5" width="53" height="53" rx="8" fill="none" stroke="#f1ebdf" stroke-opacity=".5" stroke-width="1.5"/>
+  <text x="32" y="45.5" text-anchor="middle" font-family="'Noto Serif SC','Songti SC','STSong','SimSun',serif" font-weight="900" font-size="39" fill="#f1ebdf">集</text>
+  <circle cx="50" cy="14" r="3" fill="#f1ebdf" fill-opacity=".72"/>
+</svg>
