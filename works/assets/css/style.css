@@ -301,15 +301,14 @@ ol { padding: 0; list-style: none; }
 .eyebrow-rule { width: 34px; height: 1px; background: var(--red); }
 .eyebrow-sep { color: var(--red); letter-spacing: 0; }
 .hero-title {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  display: block;
   font-family: var(--serif);
   font-weight: 900;
   font-size: clamp(3.5rem, 8.8vw, 8.2rem);
   line-height: 1.01;
   letter-spacing: 0.012em;
   color: var(--ink);
+  white-space: nowrap;
 }
 .ht-line {
   display: flex;
