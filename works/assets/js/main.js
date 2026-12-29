@@ -300,11 +300,11 @@
 
   function errorHTML() {
     return '<div class="empty empty--error" role="alert">' +
-      '<p class="empty-kicker">OFFLINE · 读取失败</p>' +
-      '<h3 class="empty-title">作品档案，<br>暂时没能取回来<span class="red">。</span></h3>' +
-      '<p class="empty-desc">可能是 GitHub API 刚好繁忙，或访客额度暂时用完了。稍等片刻再试一次；作品本身仍可在仓库的「原画 / 设定 / 模型」文件夹中查看。</p>' +
+      '<p class="empty-kicker">加载失败</p>' +
+      '<h3 class="empty-title">作品暂时加载不出来<span class="red">。</span></h3>' +
+      '<p class="empty-desc">可能是 GitHub API 繁忙，或访客额度暂时用完了。稍后重试，或到 GitHub 仓库查看。</p>' +
       '<div class="empty-actions">' +
-        '<button type="button" class="btn-line" id="archive-retry">重新读取 <span aria-hidden="true">↻</span></button>' +
+        '<button type="button" class="btn-line" id="archive-retry">重试 <span aria-hidden="true">↻</span></button>' +
         '<a class="link-arrow" href="' + escapeHTML(GITHUB_BASE) + '" target="_blank" rel="noopener">去 GitHub 查看 <span aria-hidden="true">↗</span></a>' +
       '</div>' +
     '</div>';
@@ -316,10 +316,10 @@
 
     if (cat && total > 0) {
       return '<div class="empty empty--single">' +
-        '<p class="empty-kicker">AWAITING WORKS · ' + escapeHTML(cat.en) + '</p>' +
-        '<h3 class="empty-title">「' + escapeHTML(cat.id) + '」这一格，<br>还空着<span class="red">。</span></h3>' +
-        '<p class="empty-desc">' + escapeHTML(cat.empty || "作品还在路上。") + '</p>' +
-        '<div class="empty-actions"><button type="button" class="btn-line" data-empty-all>先看看全部作品 <span aria-hidden="true">→</span></button></div>' +
+        '<p class="empty-kicker">NO WORKS YET · ' + escapeHTML(cat.en) + '</p>' +
+        '<h3 class="empty-title">「' + escapeHTML(cat.id) + '」还没有作品<span class="red">。</span></h3>' +
+        '<p class="empty-desc">' + escapeHTML(cat.empty || "还没有上传这个分类的作品。") + '</p>' +
+        '<div class="empty-actions"><button type="button" class="btn-line" data-empty-all>查看全部作品 <span aria-hidden="true">→</span></button></div>' +
       '</div>';
     }
 
@@ -327,16 +327,16 @@
       return '<div class="empty-frame' + (state.filter === c.id ? " is-current" : "") + '">' +
         '<span class="ef-top"><span>NO. ' + escapeHTML(c.no || "") + '</span><span>' + escapeHTML(c.short || "") + '</span></span>' +
         '<span class="ef-char" aria-hidden="true">' + escapeHTML(String(c.id).slice(0, 1)) + '</span>' +
-        '<span class="ef-inner"><span class="ef-en">' + escapeHTML(c.en || "") + '</span><span class="ef-note">' + (c.monthly ? "每月更新" : "即将入档") + '</span></span>' +
+        '<span class="ef-inner"><span class="ef-en">' + escapeHTML(c.en || "") + '</span><span class="ef-note">' + (c.monthly ? "每月更新" : "待上传") + '</span></span>' +
       '</div>';
     }).join("");
 
     return '<div class="empty empty--all">' +
-      '<p class="empty-kicker">STUDIO IN PROGRESS · 布展中</p>' +
-      '<h3 class="empty-title">展厅正在布展<span class="red">。</span></h3>' +
-      '<p class="empty-desc">首批作品正在整理中。它们会被分放在三个抽屉里——</p>' +
+      '<p class="empty-kicker">NO WORKS YET · 待上传</p>' +
+      '<h3 class="empty-title">还没有作品<span class="red">。</span></h3>' +
+      '<p class="empty-desc">作品整理好后，会按原画、设定、模型三组放在这里。</p>' +
       '<div class="empty-frames">' + frames + '</div>' +
-      '<p class="empty-foot">作品上传到 GitHub 仓库的对应文件夹后，会自动出现在这里。<a href="' + escapeHTML(README_URL) + '" target="_blank" rel="noopener">查看上传说明 <span aria-hidden="true">↗</span></a></p>' +
+      '<p class="empty-foot">作品上传到 GitHub 仓库的对应文件夹后，会自动显示在这里。<a href="' + escapeHTML(README_URL) + '" target="_blank" rel="noopener">查看上传说明 <span aria-hidden="true">↗</span></a></p>' +
     '</div>';
   }
 
@@ -421,10 +421,10 @@
       var items = state.works.filter(function (w) { return w.cat === id; });
 
       if (state.error) { el.textContent = "暂时未知"; return; }
-      if (!items.length) { el.textContent = cat && cat.monthly ? "等待首期" : "等待首件"; return; }
+      if (!items.length) { el.textContent = "还没有作品"; return; }
 
       var iso = state.latest[id];
-      if (!iso) { el.textContent = cat && cat.monthly ? "每月更新" : "持续更新中"; return; }
+      if (!iso) { el.textContent = cat && cat.monthly ? "每月更新" : "—"; return; }
 
       var label = formatStamp(iso);
       if (cat && cat.monthly) {
@@ -441,12 +441,12 @@
 
     if (state.filter === "全部") {
       state.visible = state.works.slice();
-      els.desc.textContent = CFG.allDescription || "原画、设定与模型，都收在这里。";
+      els.desc.textContent = CFG.allDescription || "原画、设定、模型都在这里。";
       els.issue.hidden = true;
       var isoAll = maxLatestISO();
       els.meta.textContent = count === 0
-        ? "共 0 件 · 等待第一件作品入档"
-        : "共 " + count + " 件 · 最近入档 " + formatStamp(isoAll);
+        ? "共 0 件"
+        : "共 " + count + " 件 · 最近更新 " + formatStamp(isoAll);
       return;
     }
 
@@ -457,15 +457,15 @@
     els.desc.textContent = cat.description || "";
 
     var iso = state.latest[cat.id];
-    els.meta.textContent = cat.id + " · 共 " + items.length + " 件" + (items.length && iso ? " · 最近入档 " + formatStamp(iso) : "");
+    els.meta.textContent = cat.id + " · 共 " + items.length + " 件" + (items.length && iso ? " · 最近更新 " + formatStamp(iso) : "");
 
     if (cat.monthly) {
       var now = shanghaiParts(new Date());
       var statusText;
-      if (!items.length) statusText = "首期准备中";
+      if (!items.length) statusText = "还没有作品";
       else if (iso) statusText = isThisMonth(iso) ? "本月已更新" : "本月待更新";
       else statusText = "每月更新";
-      els.issueText.textContent = "MONTHLY ISSUE · " + (now ? now.ym : "") + " · " + statusText;
+      els.issueText.textContent = "本月设定 · " + (now ? now.ym : "") + " · " + statusText;
       els.issue.hidden = false;
     } else {
       els.issue.hidden = true;
@@ -504,8 +504,8 @@
     els.gallery.setAttribute("aria-busy", "false");
     els.gallery.innerHTML = errorHTML();
 
-    els.meta.textContent = "读取失败 · 可以重新读取";
-    els.desc.textContent = CFG.allDescription || "原画、设定与模型，都收在这里。";
+    els.meta.textContent = "加载失败";
+    els.desc.textContent = CFG.allDescription || "原画、设定、模型都在这里。";
     els.issue.hidden = true;
   }
 
@@ -547,8 +547,8 @@
     els.gallery.className = "gallery is-loading";
     els.gallery.setAttribute("aria-busy", "true");
     els.gallery.innerHTML = skeletonHTML();
-    els.meta.textContent = "正在读取作品…";
-    els.desc.textContent = CFG.allDescription || "原画、设定与模型，都收在这里。";
+    els.meta.textContent = "正在加载…";
+    els.desc.textContent = CFG.allDescription || "原画、设定、模型都在这里。";
     els.issue.hidden = true;
 
     var fixture = window.__WORKS_FIXTURE__;

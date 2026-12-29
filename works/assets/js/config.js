@@ -17,7 +17,7 @@ window.WORKS_CONFIG = {
   /* 自托管的 model-viewer：模型文件夹里的 .glb 可以在弹层里旋转查看 */
   modelViewerUrl: "assets/vendor/model-viewer.min.js",
 
-  allDescription: "原画、设定与模型，都收在这里。按作品日期从新到旧排列。",
+  allDescription: "原画、设定、模型都在这里。",
 
   categories: [
     {
@@ -25,30 +25,30 @@ window.WORKS_CONFIG = {
       slug: "art",
       no: "01",
       en: "ORIGINAL ART",
-      short: "DRAWN",
+      short: "ART",
       monthly: false,
-      description: "从第一笔开始。角色、载具、场景与道具的原始画面。",
-      empty: "第一笔还在路上。等原画入档后，会先出现在这里。"
+      description: "角色、立绘、载具、场景和道具的原画。",
+      empty: "还没有上传这个分类的作品。"
     },
     {
       id: "设定",
       slug: "design",
       no: "02",
       en: "CONCEPT & DESIGN",
-      short: "DEFINED",
+      short: "DESIGN",
       monthly: true,
-      description: "把一时的灵感，整理成能继续生长的世界。",
-      empty: "本月设定还在整理中，敬请期待。"
+      description: "角色、场景、服饰等设定稿，每月更新一次。",
+      empty: "还没有上传这个分类的作品。"
     },
     {
       id: "模型",
       slug: "model",
       no: "03",
       en: "3D & MODEL",
-      short: "BUILT",
+      short: "MODEL",
       monthly: false,
-      description: "让设定离开纸面。造型、材质与结构的立体呈现。",
-      empty: "第一件立体作品正在打磨，很快就能转着看。"
+      description: "模型渲染图、转面图，以及可以旋转查看的 GLB 文件。",
+      empty: "还没有上传这个分类的作品。"
     }
   ]
 };
