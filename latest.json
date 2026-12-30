@@ -2,25 +2,26 @@
   "schema": 1,
   "app": "BailuDirector",
   "channel": "stable",
-  "version": "1.2.5",
-  "published_at": "2026-12-28T03:31:54+08:00",
+  "version": "1.2.11",
+  "published_at": "2026-12-30T23:59:23+08:00",
   "notes": [
-    "修复画面跳切，整体更流畅",
-    "新增单镜改词重做与恢复上一版，作品页可直接观看完整成片"
+    "声音克隆支持多语言与 100 种语言翻译；角色参考图由客户决定",
+    "剧本成片配乐可选曲库、自己的音乐、本地开源模型或云端 AI",
+    "修复剧本成片整页滚动"
   ],
   "page": "index.html",
   "files": [
     {
-      "name": "BailuDirector_v1.2.5_Setup.exe",
-      "url": "https://065427.github.io/bailu-director/downloads/BailuDirector_v1.2.5_Setup.exe",
+      "name": "BailuDirector_v1.2.11_Setup.exe",
+      "url": "https://065427.github.io/bailu-director/downloads/BailuDirector_v1.2.11_Setup.exe",
       "size": 83456,
-      "sha256": "f08ab41cc42f10543ad28e73b02fc297689c28c02916da4b75f2ac5e4b3c0530"
+      "sha256": "ad78d50cbf2545cbb6b7d003003828d416f93d97910d2bd43fbcbc597b95e1a3"
     }
   ],
   "bundle": {
-    "name": "白鹭导演台_v1.2.5_一键安装器.exe",
-    "url": "downloads/BailuDirector_v1.2.5_Setup.exe",
+    "name": "白鹭导演台_v1.2.11_一键安装器.exe",
+    "url": "downloads/BailuDirector_v1.2.11_Setup.exe",
     "size": 83456,
-    "sha256": "f08ab41cc42f10543ad28e73b02fc297689c28c02916da4b75f2ac5e4b3c0530"
+    "sha256": "ad78d50cbf2545cbb6b7d003003828d416f93d97910d2bd43fbcbc597b95e1a3"
   }
 }
